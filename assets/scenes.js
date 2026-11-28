@@ -47,33 +47,41 @@
     // a person. o: pose 'stand' | 'sit' | 'kneel'; arm 'down' | 'forward' | 'up' | 'type' | 'hold' | 'point' | 'phone'; face 1 (right) or -1 (left)
     person: (x, y = 200, o = {}) => {
       const sk = o.skin || SKIN[0], sh = o.shirt || '#3D5A80', pa = o.pants || '#2B2D42', hr = o.hair || '#3B2A1E', f = o.face || 1, sc = o.scale || 1;
+      const INK = '#1B2A4A';
       let g = '';
-      let hipY, legs;
-      if (o.pose === 'sit') { hipY = y - 45; legs = ln(x, hipY, x + 30 * f, hipY, pa, 10) + ln(x + 30 * f, hipY, x + 30 * f, y, pa, 9); }
-      else if (o.pose === 'kneel') { hipY = y - 38; legs = ln(x, hipY, x + 20 * f, y - 6, pa, 10) + ln(x + 20 * f, y - 6, x - 6 * f, y - 4, pa, 9); }
-      else { hipY = y - 58; legs = ln(x - 5, hipY, x - 7, y, pa, 10) + ln(x + 5, hipY, x + 7, y, pa, 10); }
-      const shY = hipY - 42, headY = shY - 15;
-      g += legs + r(x - 13, shY - 2, 26, 46, sh, 9);
-      const arm = (dx, dy) => ln(x + 9 * f, shY + 6, x + 9 * f + dx * f, shY + 6 + dy, sk, 7);
-      const back = ln(x - 9 * f, shY + 6, x - 11 * f, shY + 36, sk, 7);
-      const A = { down: arm(2, 32), forward: arm(30, 6), up: arm(8, -34), type: arm(28, 20), hold: arm(22, 16), point: arm(32, -12), phone: ln(x + 9 * f, shY + 6, x + 4 * f, shY - 14, sk, 7) };
+      let hipY, legs, feet;
+      if (o.pose === 'sit') { hipY = y - 45; legs = ln(x, hipY, x + 30 * f, hipY, pa, 12) + ln(x + 30 * f, hipY, x + 30 * f, y - 3, pa, 11); feet = `<ellipse cx="${x + 34 * f}" cy="${y - 2}" rx="8" ry="4" fill="${INK}"/>`; }
+      else if (o.pose === 'kneel') { hipY = y - 38; legs = ln(x, hipY, x + 20 * f, y - 6, pa, 12) + ln(x + 20 * f, y - 6, x - 6 * f, y - 4, pa, 11); feet = ''; }
+      else { hipY = y - 58; legs = ln(x - 5, hipY, x - 7, y - 3, pa, 12) + ln(x + 5, hipY, x + 7, y - 3, pa, 12); feet = `<ellipse cx="${x - 8 + 3 * f}" cy="${y - 2}" rx="8" ry="4" fill="${INK}"/><ellipse cx="${x + 8 + 3 * f}" cy="${y - 2}" rx="8" ry="4" fill="${INK}"/>`; }
+      const shY = hipY - 44, headY = shY - 16;
+      g += legs + feet + r(x - 15, shY - 2, 30, 48, sh, 10);
+      // arms end in a hand, so the action (typing, pointing, holding) is easy to see
+      const hand = (hx, hy) => circ(hx, hy, 5, sk);
+      const arm = (dx, dy) => ln(x + 10 * f, shY + 7, x + 10 * f + dx * f, shY + 7 + dy, sh, 9) + ln(x + 10 * f + dx * f * 0.55, shY + 7 + dy * 0.55, x + 10 * f + dx * f, shY + 7 + dy, sk, 8) + hand(x + 10 * f + dx * f, shY + 7 + dy);
+      const back = ln(x - 10 * f, shY + 7, x - 12 * f, shY + 38, sh, 9) + hand(x - 12 * f, shY + 40);
+      const A = { down: arm(3, 32), forward: arm(32, 6), up: arm(8, -36), type: arm(30, 22), hold: arm(24, 16), point: arm(36, -14), phone: ln(x + 10 * f, shY + 7, x + 4 * f, shY - 14, sh, 9) + hand(x + 4 * f, shY - 16) };
       g += back + (A[o.arm] || A.down);
-      if (o.arm === 'phone') g += r(x + (f > 0 ? 0 : -6), shY - 24, 6, 12, '#222', 1);
+      if (o.arm === 'phone') g += r(x + (f > 0 ? 0 : -6), shY - 28, 7, 14, '#222', 2);
       if (o.item === 'box') g += K.box(x + 18 * f - 16, shY + 30, 32, 24);
-      if (o.item === 'papers') g += r(x + 26 * f - 10, shY + 14, 22, 14, '#FFFFFF', 1, 'stroke="#B8C0CC"');
-      if (o.item === 'cup') g += K.cup(x + 34 * f - 5, shY + 14);
-      if (o.item === 'bag') g += r(x - 16 * f - 8, shY + 30, 16, 18, '#8B5A2B', 3);
-      g += circ(x, headY, 12, sk);
-      g += o.long ? `<path d="M${x - 13} ${headY + 10} Q${x - 14} ${headY - 16} ${x} ${headY - 13} Q${x + 14} ${headY - 16} ${x + 13} ${headY + 10} L${x + 9} ${headY + 2} Q${x} ${headY - 8} ${x - 9} ${headY + 2} Z" fill="${hr}"/>`
-        : `<path d="M${x - 12} ${headY - 1} Q${x - 10} ${headY - 15} ${x} ${headY - 13} Q${x + 11} ${headY - 15} ${x + 12} ${headY - 1} Q${x} ${headY - 7} ${x - 12} ${headY - 1} Z" fill="${hr}"/>`;
-      if (o.hat) g += r(x - 13, headY - 18, 26, 7, o.hat, 3);
+      if (o.item === 'papers') g += r(x + 28 * f - 10, shY + 14, 22, 14, '#FFFFFF', 1);
+      if (o.item === 'cup') g += K.cup(x + 36 * f - 5, shY + 14);
+      if (o.item === 'bag') g += r(x - 18 * f - 8, shY + 32, 16, 18, '#8B5A2B', 3);
+      g += circ(x, headY, 14, sk);
+      g += o.long ? `<path d="M${x - 15} ${headY + 12} Q${x - 16} ${headY - 18} ${x} ${headY - 15} Q${x + 16} ${headY - 18} ${x + 15} ${headY + 12} L${x + 10} ${headY + 2} Q${x} ${headY - 9} ${x - 10} ${headY + 2} Z" fill="${hr}"/>`
+        : `<path d="M${x - 14} ${headY - 1} Q${x - 12} ${headY - 17} ${x} ${headY - 15} Q${x + 13} ${headY - 17} ${x + 14} ${headY - 1} Q${x} ${headY - 8} ${x - 14} ${headY - 1} Z" fill="${hr}"/>`;
+      // eyes look the way the person faces
+      g += circ(x + 4 * f, headY + 2, 1.8, INK) + circ(x + 9 * f, headY + 2, 1.8, INK);
+      if (o.hat) g += r(x - 15, headY - 20, 30, 8, o.hat, 3);
       return sc === 1 ? g : `<g transform="translate(${x * (1 - sc)} ${y * (1 - sc)}) scale(${sc})">${g}</g>`;
     }
   };
   window.SCENE_KIT = K;
   // define(key, alt, svg parts)
-  window.defScene = function (key, alt, parts) {
+  window.defScene = function (key, alt, parts, view) {
     ALT[key] = alt;
-    S[key] = `<svg class="scene" viewBox="0 0 400 260" role="img" aria-label="${alt.replace(/"/g, '&quot;')}">${parts.join('')}</svg>`;
+    const id = 'ol-' + key.replace(/[^\w-]/g, '');
+    const filt = `<defs><filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="d"/><feFlood flood-color="#1B2A4A"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    // parts[0] is the background; everything drawn on top of it gets a dark outline
+    S[key] = `<svg class="scene" viewBox="${view || '0 0 400 260'}" role="img" aria-label="${alt.replace(/"/g, '&quot;')}">${filt}${parts[0]}<g filter="url(#${id})">${parts.slice(1).join('')}</g></svg>`;
   };
 })();
