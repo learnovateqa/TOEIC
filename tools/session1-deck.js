@@ -360,7 +360,7 @@ dark('Block 3 · Try every part once', '0:40–1:10 on your plan · Listening Pa
 
 {
   const s = content('Part 1 · Photographs', 'PART 1 (0:41). Give students 5 seconds to look and name: WHO, ACTION, OBJECTS, PLACE (write it on the board). Then read the four statements ONCE, slowly:\n(A) He’s writing on the whiteboard.\n(B) He’s sitting at a table.\n(C) He’s drinking from a cup.\n(D) He’s putting papers in a drawer.\nStudents write a letter, then go to the next slide.');
-  s.addImage({ path: path.join(IMG, 'd_s1_reading.png'), x: 0.6, y: 1.4, w: 7.4, h: 5.42, altText: 'A meeting room. A man sits at a table. Papers and a cup are on the table and a whiteboard is on the wall.' });
+  s.addImage({ path: path.join(IMG, 'p1_s1_photo.jpg'), x: 0.6, y: 1.55, w: 7.4, h: 4.93, rounding: false, altText: 'A meeting room. A man sits at a table. Papers and a cup are on the table and a whiteboard is on the wall.' });
   card(s, 8.3, 1.4, 4.4, 5.42, HX.Lt);
   T(s, 'In the test you only SEE the photo.', { x: 8.55, y: 1.55, w: 3.9, h: 0.9, fontSize: 18, bold: true, color: HX.L });
   T(s, 'Before the audio, name:', { x: 8.55, y: 2.45, w: 3.9, h: 0.5, fontSize: 17 });
@@ -371,7 +371,7 @@ dark('Block 3 · Try every part once', '0:40–1:10 on your plan · Listening Pa
 
 {
   const s = content('Part 1 · Answer and why', 'PART 1 ANSWER. B. Stress the trap: the whiteboard, cup and papers are all in the picture, but the man is not USING them. In Part 1 the right answer matches the action and the objects together.');
-  s.addImage({ path: path.join(IMG, 'd_s1_reading.png'), x: 0.6, y: 1.4, w: 4.6, h: 3.37, altText: 'The same meeting room photo: a man sitting at a table.' });
+  s.addImage({ path: path.join(IMG, 'p1_s1_photo.jpg'), x: 0.6, y: 1.4, w: 4.6, h: 3.07, altText: 'The same meeting room photo: a man sitting at a table.' });
   optionList(s, 5.5, 1.4, 7.2, ['He’s writing on the whiteboard.', 'He’s sitting at a table.', 'He’s drinking from a cup.', 'He’s putting papers in a drawer.'], { answer: 1 });
   card(s, 0.6, 4.95, 12.1, 1.75, HX.goldT);
   T(s, [{ text: 'Why B: ', options: { bold: true } }, { text: 'he is sitting at the table. The whiteboard, the cup and the papers are in the photo, but he is not writing, drinking or putting anything away. ' },
