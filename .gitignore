@@ -3,3 +3,4 @@ node_modules/
 # teacher-only files (answers): never publish on the site
 downloads/*Teacher-Guide*.pdf
 downloads/_tg.html
+__pycache__/
