@@ -178,6 +178,24 @@ textarea.write{width:100%;min-height:300px;resize:vertical;padding:14px;border:1
 :root[data-theme="dark"] .help-fab{background:#fff;color:#14213D}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .help-fab{background:#fff;color:#14213D}}
 @media (max-width:760px){.help-fab{right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:6px}.help-fab b{display:none}}
 @media print{.help-fab{display:none}}
+.dict-fab{position:fixed;right:20px;bottom:76px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;border:0;cursor:pointer;background:#fff;color:#14213D;font:inherit;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(20,33,61,.22);transition:transform .15s}
+.dict-fab:hover{transform:translateY(-2px)}.dict-fab span{width:30px;height:30px;border-radius:50%;background:#E3ECFD;display:grid;place-items:center;font-size:16px}
+.dict-pop{position:fixed;right:20px;bottom:132px;z-index:41;width:min(400px,calc(100vw - 32px));max-height:min(70vh,620px);overflow:auto;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 18px 48px rgba(20,33,61,.28);display:flex;flex-direction:column;gap:10px}
+.dict-pop[hidden]{display:none}.dict-ext{font-size:13.5px;font-weight:600}
+.wsearch{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:0 12px;max-width:560px}
+.wsearch input{border:0;outline:0;background:transparent;color:var(--fg);font:inherit;font-size:15.5px;padding:11px 0;flex:1;min-width:0}
+.wsearch:focus-within{border-color:var(--blue,#2563EB)}
+.wtopics{display:flex;flex-wrap:wrap;gap:6px}.wtopics .chip{cursor:pointer;border:1px solid var(--line);font:inherit;font-size:13px;font-weight:600;padding:6px 12px}.wtopics .chip.on{background:#14213D;color:#fff;border-color:#14213D}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ci)}
+.ww{margin:0;font-size:18px;line-height:1.25}.wpos{font-size:12.5px;font-weight:500;color:var(--muted);font-style:italic}.wtopic{font-size:11.5px;color:var(--ci);font-weight:600;letter-spacing:.02em}
+.wdef{margin:0;font-size:14.5px}.wmeta{margin:0;font-size:13px;color:var(--muted)}.wmeta b{color:var(--fg);font-weight:600}.wex{margin:0;font-size:13.5px;font-style:italic;color:var(--muted)}
+.wbtn{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font-size:15px;display:grid;place-items:center}.wbtn.on{color:#B7860B;background:#FFF4CC;border-color:#F5B700}
+.fc-w{margin:6px 0 0;font-size:34px}.wq-def{margin:0;font-size:18px;font-weight:600}
+.wopt{display:flex;gap:10px;align-items:center;text-align:left;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}.wopt b{width:24px;height:24px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:12px;flex:none}
+.wopt.right{border-color:#2F9E44;background:color-mix(in srgb,#2F9E44 12%,var(--surface))}.wopt.wrong{border-color:#C92A2A;background:color-mix(in srgb,#C92A2A 10%,var(--surface))}
+@media (max-width:760px){.dict-fab{right:14px;bottom:calc(136px + env(safe-area-inset-bottom,0px));padding:6px}.dict-fab b{display:none}.dict-pop{right:16px;left:16px;width:auto;bottom:calc(190px + env(safe-area-inset-bottom,0px));max-height:60vh}}
+@media print{.dict-fab,.dict-pop{display:none}}
 .prompt ul{margin:8px 0 0;padding-left:20px}.prompt .mailbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:400}.prompt .mailbox p{margin:6px 0}.sp-read{font-weight:400;line-height:1.6;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .rubric label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:4px}
@@ -984,6 +1002,9 @@ nav.main a:not([aria-current="page"]):hover{background:color-mix(in srgb,var(--s
   <button class="ibtn" id="signout" hidden>Sign out</button>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
+<button class="dict-fab" id="dict-fab" type="button" aria-label="Dictionary" aria-expanded="false" aria-controls="dict-pop" title="TOEIC dictionary"><span aria-hidden="true">📖</span><b>Dictionary</b></button>
+<div class="dict-pop" id="dict-pop" role="dialog" aria-label="TOEIC dictionary" hidden><div class="row" style="gap:8px;flex-wrap:nowrap"><b style="flex:1">TOEIC dictionary</b><a href="#words" data-open-bank class="chip">Word Bank →</a><button class="wbtn" data-close aria-label="Close">✕</button></div>
+ <label class="wsearch"><span aria-hidden="true">🔎</span><input type="search" placeholder="Type a word…" autocomplete="off" aria-label="Look up a word"></label><div data-res class="stack" style="gap:8px"></div></div>
 <a class="help-fab" href="#help" aria-label="How to use this website" title="How to use this website"><span aria-hidden="true">?</span><b>How to use</b></a>
 <footer><div class="wrap"><p class="foot1">© 2026 Elevate with Ms. Maria · Learnovate Qatar · <a href="#teacher">Teacher portal</a> · <a href="#help">❓ How to use</a></p><p>TOEIC Prep Course · Elevate with Ms. Maria · Learnovate Qatar is an independent prep course. It is not affiliated with or endorsed by ETS. TOEIC is a registered trademark of ETS. All practice questions, passages, audio scripts and sample answers are original. Your practice saves to your class with your personal access code.</p></div></footer>
 
@@ -993,6 +1014,7 @@ nav.main a:not([aria-current="page"]):hover{background:color-mix(in srgb,var(--s
 <script src="practice/listening.js"></script>
 <script src="practice/reading.js"></script>
 <script src="practice/speaking-writing.js"></script>
+<script src="practice/words.js"></script>
 <script>
 /* ---------- settings ---------- */
 const CONFIG={
@@ -1050,7 +1072,7 @@ function renderNav(){const signed=!!(cloud.code||cloud.tpass);
   document.querySelector('nav.main').hidden=!signed;document.getElementById('nav-teacher-a').hidden=!cloud.tpass;
   document.getElementById('signout').hidden=!signed;document.getElementById('tp-btn').hidden=signed;document.getElementById('sync').hidden=!signed;document.getElementById('nav-msg').hidden=!cloud.code;
   const T=!!cloud.tpass&&!cloud.code;document.getElementById('nav-home').innerHTML=T?'Teaching':'<span class="d-only">My </span>Dashboard';document.getElementById('nav-log').hidden=T;document.getElementById('nav-teacher').innerHTML=T?'Students<span class="d-only"> &amp; Batches</span>':'Teacher<span class="d-only"> Portal</span>';updateSyncBadge();updateMsgBadge()}
-function curRoute(){const h=(location.hash||'#home').slice(1);return h.startsWith('session-')?'session':(['syllabus','log','teacher','messages','mocks','templates','help'].includes(h)?h:h.startsWith('mock-')?'mocks':'home')}
+function curRoute(){const h=(location.hash||'#home').slice(1);return h.startsWith('session-')?'session':(['syllabus','log','teacher','messages','mocks','templates','help','words'].includes(h)?h:h.startsWith('mock-')?'mocks':'home')}
 let pendingRefresh=false;
 const testRunning=()=>!!app.querySelector('.lt-screen,.rt-screen,.sp-box.rec,textarea.write.timing:not([readonly])');
 function refreshIf(rs){if(!rs.includes(curRoute()))return;const a=document.activeElement;
@@ -1474,6 +1496,7 @@ function view(soft){clearAll();const h=(location.hash||'#home').slice(1);
   else if(h==='teacher'){mark('teacher');app.innerHTML=TeacherView();bindTeacher()}
   else if(h==='messages'){mark('messages');app.innerHTML=MessagesView();bindMessages()}
   else if(h==='templates'){mark('home');app.innerHTML=TemplatesView()}
+  else if(h==='words'){mark('home');app.innerHTML=WordsView();bindWords()}
   else if(/^help(-|$)/.test(h)){mark('home');app.innerHTML=HelpView();const t=h!=='help'&&document.getElementById(h);if(t){t.scrollIntoView({block:'start'});return}}
   else if(h==='mocks'){mark('mocks');app.innerHTML=MocksView();app.querySelectorAll('[data-full]').forEach(b=>b.onclick=()=>{const id=b.dataset.full;store.set('mockfull:'+id,true);MOCK_ORDER.forEach(k=>store.set('mockst:'+id+':'+k,k==='L'||k==='R'?{reset:true}:0));location.hash='#mock-'+id+'-L'})}
   else if((m=h.match(/^mock-(\d+)-report$/))){mark('mocks');app.innerHTML=MockReport(m[1]);const pb=document.getElementById('rep-print');if(pb)pb.onclick=()=>window.print()}
@@ -1495,6 +1518,7 @@ const CHECK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke=
 const skv=k=>`--c:var(--sk${k});--ci:var(--sk${k}i)`;
 
 const QICON={
+ words:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9.5 13l2.5-6 2.5 6M10.4 11h3.2"/>',
  log:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h5M14.5 16.5l1.5 1.5 3-3"/>',
  msg:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
@@ -1504,7 +1528,7 @@ function firstOpen(ns){const s=ns.map(n=>SESSIONS[n-1]).find(x=>sessionProgress(
 function QuickTiles(){const log=store.get('log',[]);const unread=typeof unreadCount==='function'?unreadCount():0;
   const T=[['L','Listening','Sessions 2–3',firstOpen([2,3]),'L'],['R','Reading','Sessions 4–8',firstOpen([4,5,6,7,8]),'R'],['S','Speaking','Sessions 9–10',firstOpen([9,10]),'S'],['W','Writing','Session 11',firstOpen([11]),'W'],
     ['O','Guide & Templates','Test guide · Templates','#templates','map'],['R','Error Log',log.length?`${log.length} to review`:'No errors yet','#log','log'],
-    ['W','Messages',cloud.code?(unread?`${unread} new`:'Write to your teacher'):'Students only',cloud.code?'#messages':'#home','msg'],['T','Test Day','Session 12','#session-12','flag']];
+    ['W','Word Bank',`${WORDS.length} TOEIC words`,'#words','words'],['T','Test Day','Session 12','#session-12','flag']];
   const PAS=['#D9F7E8','#DCEBFF','#FFF1BF','#ECE3FF','#FFE0E6','#D6F7F2','#FCE3F3','#F3E5FF'];
   return `<section class="qtiles" aria-label="Quick access">${T.map(([k,t,sub,href,ic],i)=>`<a class="qtile" href="${href}" style="${skv(k)};--qbg:${PAS[i]}"><span class="qic">${qicon(ic)}</span><b>${t}</b><small>${esc(sub)}</small></a>`).join('')}</section>`}
 // the newest mock-test score for one section (L, R, S or W), or null
@@ -1728,6 +1752,84 @@ function TemplatesView(){return `<div class="stack">
   <p class="muted" style="font-size:13px">Tip: print the templates and keep them next to you while you practise in the Study Hub and the mock tests.</p>`
   :`<section class="panel"><p class="muted">Downloadable templates for the Speaking and Writing tasks are being added.</p></section>`}
   ${TestGuide()}</div>`}
+/* ---------- TOEIC Word Bank and quick dictionary ---------- */
+const WORDS=(window.WORD_TOPICS||[]).flatMap(t=>t.words.map(([w,pos,def,fam,col,ex])=>({w,pos,def,fam,col,ex,topic:t.id,tname:t.name,k:t.k})));
+const wordId=x=>x.topic+':'+x.w;
+const myWords=()=>store.get('words',[]);
+function toggleWord(id){const m=myWords();const i=m.indexOf(id);if(i<0)m.push(id);else m.splice(i,1);store.set('words',m);return i<0}
+function sayWord(t){try{TTS.stopAll();TTS.play([['Narrator',String(t).replace(/ \/ /g,', ')]],{rate:.9})}catch(e){}}
+function findWords(q,topic,mine){q=String(q||'').trim().toLowerCase();const m=myWords();
+  let list=WORDS.filter(x=>(!topic||x.topic===topic)&&(!mine||m.includes(wordId(x))));
+  if(!q)return list;
+  const score=x=>{const w=x.w.toLowerCase();if(w===q)return 0;if(w.startsWith(q))return 1;if(w.includes(q)||x.fam.toLowerCase().includes(q))return 2;if((x.def+' '+x.col).toLowerCase().includes(q))return 3;return 9};
+  return list.map(x=>[score(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).map(a=>a[1])}
+const camLink=q=>`https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(String(q).trim().toLowerCase().split(/\s+\/\s+|\s+/)[0])}`;
+function wordCard(x,small){const on=myWords().includes(wordId(x));
+  return `<article class="wcard" style="${skv(x.k)}"><div class="row" style="gap:8px;flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0;flex:1"><h3 class="ww">${esc(x.w)} <span class="wpos">${esc(x.pos)}</span></h3>${small?'':`<span class="wtopic">${esc(x.tname)}</span>`}</div>
+    <button class="wbtn" data-say="${esc(x.w)}" aria-label="Listen to ${esc(x.w)}" title="Listen">🔊</button><button class="wbtn ${on?'on':''}" data-star="${esc(wordId(x))}" aria-pressed="${on}" aria-label="${on?'Remove from':'Save to'} My words" title="${on?'Saved in My words':'Save to My words'}">${on?'★':'☆'}</button></div>
+   <p class="wdef">${esc(x.def)}</p>
+   ${x.fam?`<p class="wmeta"><b>Word family:</b> ${esc(x.fam)}</p>`:''}${x.col?`<p class="wmeta"><b>Use it with:</b> ${esc(x.col)}</p>`:''}
+   <p class="wex">“${esc(x.ex)}”</p></article>`}
+function bindWordButtons(root,after){root.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>sayWord(b.dataset.say));
+  root.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{const on=toggleWord(b.dataset.star);b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on);b.title=on?'Saved in My words':'Save to My words';if(after)after()})}
+let wQ='',wTopic='',wMine=false,wMode='list';
+function WordsView(){const m=myWords().length;
+  return `<div class="stack">
+  <section class="hero2 slim"><div class="stack" style="gap:10px"><div class="eyebrow">Vocabulary</div><h1>TOEIC Word Bank</h1>
+   <p class="lead">${WORDS.length} business words that come up again and again on the TOEIC, by topic. Each word has a simple meaning, its word family (key for Part 5), words it goes with, and an example. Save the ones you need and practise them.</p>
+   <label class="wsearch"><span aria-hidden="true">🔎</span><input id="w-q" type="search" placeholder="Search a word or a meaning…" value="${esc(wQ)}" autocomplete="off" aria-label="Search the Word Bank"></label></div></section>
+  <div class="wtopics" role="group" aria-label="Topics"><button class="chip ${!wTopic&&!wMine?'on':''}" data-wt="">All</button><button class="chip ${wMine?'on':''}" data-wmine>★ My words (<span data-wcount>${m}</span>)</button>${(window.WORD_TOPICS||[]).map(t=>`<button class="chip ${wTopic===t.id&&!wMine?'on':''}" data-wt="${t.id}">${esc(t.name)}</button>`).join('')}</div>
+  <div class="row" style="gap:8px"><button class="btn ${wMode==='list'?'primary':''}" data-wmode="list">📖 Browse</button><button class="btn ${wMode==='cards'?'primary':''}" data-wmode="cards">🃏 Flashcards</button><button class="btn ${wMode==='quiz'?'primary':''}" data-wmode="quiz">✅ Quick quiz</button><span class="muted" style="font-size:13px">Practise ${wMine?'your saved words':wTopic?'this topic':'all topics'}.</span></div>
+  <div id="w-out"></div></div>`}
+function renderWords(){const out=document.getElementById('w-out');if(!out)return;const list=findWords(wQ,wMine||wQ.trim()?'':wTopic,wMine); // a search looks in every topic
+  if(wMode==='cards')return Flashcards(out,list);if(wMode==='quiz')return WordQuiz(out,list);
+  out.innerHTML=list.length?`<p class="muted" style="font-size:13px;margin:0 0 10px">${list.length} word${list.length>1?'s':''}</p><div class="wgrid">${list.map(x=>wordCard(x)).join('')}</div>`
+    :`<section class="panel stack" style="gap:8px"><p style="margin:0">${wMine&&!wQ?'No saved words yet. Tap ☆ on any word to save it here.':`“${esc(wQ)}” is not in the Word Bank yet.`}</p>${wQ?`<a class="btn" href="${camLink(wQ)}" target="_blank" rel="noopener">Look up “${esc(wQ)}” in the Cambridge Dictionary ↗</a>`:''}</section>`;
+  bindWordButtons(out,()=>{const c=document.querySelector('[data-wcount]');if(c)c.textContent=myWords().length;if(wMine)renderWords()})}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function Flashcards(out,list){if(!list.length){out.innerHTML='<p class="muted">No words to practise. Choose a topic or save some words first.</p>';return}
+  const deck=shuffle(list);let i=0,known=0;
+  const draw=()=>{if(i>=deck.length){out.innerHTML=`<section class="panel stack" style="gap:10px"><h3 style="margin:0">Done! You knew ${known} of ${deck.length}.</h3><p class="muted" style="margin:0">Words you are still learning were saved to ★ My words.</p><div class="row"><button class="btn primary" data-again>Go again</button></div></section>`;out.querySelector('[data-again]').onclick=()=>Flashcards(out,list);return}
+    const x=deck[i];out.innerHTML=`<section class="panel stack fcard" style="${skv(x.k)};gap:12px"><div class="row"><span class="muted" style="font-size:13px">Card ${i+1} of ${deck.length}</span><span class="spacer"></span><button class="wbtn" data-say="${esc(x.w)}" aria-label="Listen">🔊</button></div>
+      <h2 class="fc-w">${esc(x.w)}</h2><p class="muted" style="margin:0">${esc(x.pos)}${x.fam?' · '+esc(x.fam):''}</p><p class="muted" style="margin:0">What does it mean? Say it, then check.</p>
+      <div data-back hidden class="stack" style="gap:8px"><p class="wdef" style="font-size:16px">${esc(x.def)}</p><p class="wex">“${esc(x.ex)}”</p></div>
+      <div class="row" style="gap:8px"><button class="btn primary" data-flip>Show meaning</button><button class="btn" data-yes hidden>✓ I knew it</button><button class="btn" data-no hidden>Still learning</button></div></section>`;
+    bindWordButtons(out);
+    out.querySelector('[data-flip]').onclick=e=>{out.querySelector('[data-back]').hidden=false;e.target.hidden=true;out.querySelector('[data-yes]').hidden=false;out.querySelector('[data-no]').hidden=false};
+    out.querySelector('[data-yes]').onclick=()=>{known++;i++;draw()};
+    out.querySelector('[data-no]').onclick=()=>{if(!myWords().includes(wordId(x)))toggleWord(wordId(x));i++;draw()}};
+  draw()}
+function WordQuiz(out,list){if(list.length<4){out.innerHTML='<p class="muted">Choose a topic (or save at least 4 words) to take a quiz.</p>';return}
+  const qs=shuffle(list).slice(0,10).map(x=>{const pool=list.filter(y=>y!==x);const same=shuffle(pool.filter(y=>y.pos===x.pos));const opts=shuffle([x].concat(same.concat(shuffle(pool)).filter((y,i,a)=>a.indexOf(y)===i).slice(0,3)));return {x,opts}});
+  let i=0,score=0;const missed=[];
+  const draw=()=>{if(i>=qs.length){missed.forEach(x=>{if(!myWords().includes(wordId(x)))toggleWord(wordId(x))});
+      out.innerHTML=`<section class="panel stack" style="gap:10px"><h3 style="margin:0">Score: ${score} / ${qs.length}</h3>${missed.length?`<p style="margin:0">Saved to ★ My words to review:</p><div class="wgrid">${missed.map(x=>wordCard(x,true)).join('')}</div>`:'<p style="margin:0">Perfect! Try another topic.</p>'}<div class="row"><button class="btn primary" data-again>New quiz</button></div></section>`;
+      bindWordButtons(out);out.querySelector('[data-again]').onclick=()=>WordQuiz(out,list);return}
+    const {x,opts}=qs[i];out.innerHTML=`<section class="panel stack" style="gap:12px"><span class="muted" style="font-size:13px">Question ${i+1} of ${qs.length} · Which word means…</span><p class="wq-def">${esc(x.def)}</p>
+      <div class="stack" style="gap:8px">${opts.map((o,j)=>`<button class="wopt" data-o="${j}"><b>${'ABCD'[j]}</b> ${esc(o.w)}</button>`).join('')}</div><div data-fb></div></section>`;
+    out.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const pick=opts[+b.dataset.o],ok=pick===x;if(ok)score++;else missed.push(x);
+      out.querySelectorAll('[data-o]').forEach(c=>{c.disabled=true;const o=opts[+c.dataset.o];c.classList.toggle('right',o===x);c.classList.toggle('wrong',c===b&&!ok)});
+      out.querySelector('[data-fb]').innerHTML=`<p style="margin:0">${ok?'✓ Correct.':`✗ The answer is <b>${esc(x.w)}</b>.`} <span class="muted">“${esc(x.ex)}”</span></p><div class="row" style="margin-top:10px"><button class="btn primary" data-next>${i<qs.length-1?'Next →':'See my score'}</button></div>`;
+      out.querySelector('[data-next]').onclick=()=>{i++;draw()}})};
+  draw()}
+function bindWords(){const q=document.getElementById('w-q');let t=null;
+  if(q)q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{wQ=q.value;if(wMode!=='list'){wMode='list';document.querySelectorAll('[data-wmode]').forEach(b=>b.classList.toggle('primary',b.dataset.wmode==='list'))}renderWords()},150)});
+  const chips=()=>document.querySelectorAll('.wtopics .chip').forEach(c=>c.classList.toggle('on',c.hasAttribute('data-wmine')?wMine:(!wMine&&c.dataset.wt===wTopic)));
+  document.querySelectorAll('[data-wt]').forEach(b=>b.onclick=()=>{wTopic=b.dataset.wt;wMine=false;chips();renderWords()});
+  const mb=document.querySelector('[data-wmine]');if(mb)mb.onclick=()=>{wMine=true;chips();renderWords()};
+  document.querySelectorAll('[data-wmode]').forEach(b=>b.onclick=()=>{wMode=b.dataset.wmode;document.querySelectorAll('[data-wmode]').forEach(c=>c.classList.toggle('primary',c===b));renderWords()});
+  renderWords()}
+// floating quick dictionary (every page)
+function initDictFab(){const fab=document.getElementById('dict-fab'),pop=document.getElementById('dict-pop');if(!fab||!pop)return;
+  const inp=pop.querySelector('input'),res=pop.querySelector('[data-res]');
+  const show=()=>{const q=inp.value.trim();const list=q?findWords(q).slice(0,5):[];
+    res.innerHTML=!q?'<p class="muted" style="margin:0;font-size:13px">Type a word, for example <i>invoice</i> or <i>postpone</i>.</p>'
+      :(list.length?list.map(x=>wordCard(x,true)).join(''):`<p style="margin:0;font-size:14px">“${esc(q)}” is not in the TOEIC Word Bank.</p>`)+(q?`<a class="dict-ext" href="${camLink(q)}" target="_blank" rel="noopener">Look up “${esc(q)}” in the Cambridge Dictionary ↗</a>`:'');
+    bindWordButtons(res)};
+  const open=v=>{pop.hidden=!v;fab.setAttribute('aria-expanded',v);if(v){show();setTimeout(()=>inp.focus(),30)}};
+  fab.onclick=()=>open(pop.hidden);pop.querySelector('[data-close]').onclick=()=>open(false);
+  pop.querySelector('[data-open-bank]').onclick=()=>open(false);
+  inp.addEventListener('input',show);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)open(false)})}
 // How to use this website (students and teacher)
 function HelpView(){const ul=a=>`<ul class="gd-list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   const sec=(k,h,body)=>`<section class="panel stack gd" style="${skv(k)};gap:12px"><h2 class="gd-h"><span class="ic">${icon(k,20)}</span>${h}</h2>${body}</section>`;
@@ -2888,6 +2990,7 @@ function celebrate(msg){if(msg)toast(msg);if(RMOTION.matches)return;const box=do
     c.style.setProperty('--x',(Math.random()*160-80)+'px');c.style.setProperty('--r',(Math.random()*900-450)+'deg');c.style.setProperty('--t',(1.4+Math.random()*1.2)+'s');c.style.animationDelay=Math.random()*.35+'s';box.appendChild(c)}
   document.body.appendChild(box);setTimeout(()=>box.remove(),3200)}
 window.addEventListener('hashchange',()=>view());
+initDictFab();
 try{speechSynthesis.getVoices()}catch(e){}
 initCloud();
 </script>
