@@ -1041,9 +1041,11 @@ function renderNav(){const signed=!!(cloud.code||cloud.tpass);
   const T=!!cloud.tpass&&!cloud.code;document.getElementById('nav-home').innerHTML=T?'Teaching':'<span class="d-only">My </span>Dashboard';document.getElementById('nav-log').hidden=T;document.getElementById('nav-teacher').innerHTML=T?'Students<span class="d-only"> &amp; Batches</span>':'Teacher<span class="d-only"> Portal</span>';updateSyncBadge();updateMsgBadge()}
 function curRoute(){const h=(location.hash||'#home').slice(1);return h.startsWith('session-')?'session':(['syllabus','log','teacher','messages','mocks','templates'].includes(h)?h:h.startsWith('mock-')?'mocks':'home')}
 let pendingRefresh=false;
+const testRunning=()=>!!app.querySelector('.lt-screen,.rt-screen,.sp-box.rec,textarea.write.timing:not([readonly])');
 function refreshIf(rs){if(!rs.includes(curRoute()))return;const a=document.activeElement;
+  if(testRunning())return; // never redraw during a timed test: the page shows the new data next time it opens
   if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)&&app.contains(a)){pendingRefresh=true;return}view(true)}
-document.addEventListener('focusout',()=>{if(!pendingRefresh)return;setTimeout(()=>{const a=document.activeElement;if(pendingRefresh&&!(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName))){pendingRefresh=false;view(true)}},700)});
+document.addEventListener('focusout',()=>{if(!pendingRefresh)return;setTimeout(()=>{const a=document.activeElement;if(pendingRefresh&&!testRunning()&&!(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName))){pendingRefresh=false;view(true)}},700)});
 
 // The teacher removed a mock attempt: drop it from this device too, so it is not uploaded again.
 function applyResets(resets){let res=store.get('res',{}),log=store.get('log',[]),ch=false;
@@ -1425,7 +1427,7 @@ const TTS=(()=>{
       // only when the device has too few voices: a small pitch change so speakers still sound different
       map[sp]={voice:v,pitch:count[k]===1?1:want==='f'?(count[k]===2?1.15:.9):(count[k]===2?.85:1.1)}});return map}
   const clean=t=>String(t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/\bIT\b/g,'I.T.').replace(/\bID\b/g,'I.D.').replace(/…/g,'... ');
-  const split=t=>{const c=clean(t);let parts;try{parts=c.split(/(?<!\b(?:Mr|Mrs|Ms|Dr|St|a\.m|p\.m)\.)(?<=[.!?]["']?)\s+(?=["']?[A-Z0-9])/)}catch(e){parts=[c]}return parts.map(x=>x.trim()).filter(Boolean)};
+  const split=t=>{const c=clean(t);let parts;try{parts=c.split(/(?<!\b(?:Mr|Mrs|Ms|Dr|St|a\.m|p\.m|[A-D])\.)(?<=[.!?]["']?)\s+(?=["']?[A-Z0-9])/)}catch(e){parts=[c]}return parts.map(x=>x.trim()).filter(Boolean)};
   function play(lines,o={}){const my=++gen;let timer=null;
     if(!OK){o.onEnd&&o.onEnd(false);return ()=>{}}
     (async()=>{try{speechSynthesis.cancel()}catch(e){}await ready();if(my!==gen)return;
@@ -1435,7 +1437,7 @@ const TTS=(()=>{
         const it=q[i++];setTimeout(()=>{if(my!==gen)return;if(it.first&&o.onLine)o.onLine(it.li);
           const u=new SpeechSynthesisUtterance(it.t),c=cs[it.who];if(c&&c.voice){u.voice=c.voice;u.lang=c.voice.lang}else u.lang='en-US';
           u.pitch=c?c.pitch:1;u.rate=o.rate||.95;u.volume=1;let fired=false;const go=()=>{if(fired)return;fired=true;clearTimeout(timer);next()};u.onend=go;u.onerror=go;
-          TTS._u=u;const words=it.t.split(/\s+/).length;timer=setTimeout(()=>{try{speechSynthesis.cancel()}catch(e){}go()},(words/1.9/u.rate+5)*1000);
+          TTS._u=u;const words=it.t.split(/\s+/).length;timer=setTimeout(()=>{try{speechSynthesis.cancel()}catch(e){}go()},(words/1.5/u.rate+8)*1000);
           try{if(speechSynthesis.paused)speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){go()}},it.pause)};
       next()})();
     return ()=>{if(my===gen){gen++;clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}}}}
@@ -1977,7 +1979,7 @@ function Writer(host,s,key){
   ta.addEventListener('input',()=>{if(!firstAt)firstAt=Date.now();count();store.set(dk,ta.value)});
   ta.addEventListener('paste',e=>{e.preventDefault();msg.textContent='Pasting text from outside is turned off. Type your answer.'});
   const warnAt=kind==='essay'?300:120;
-  host.querySelector('[data-start]').addEventListener('click',e=>{e.target.disabled=true;timerOn=true;ta.focus();tid=every(()=>{remaining--;timer.textContent=fmt(Math.max(0,remaining));timer.classList.toggle('low',remaining<=warnAt);
+  host.querySelector('[data-start]').addEventListener('click',e=>{e.target.disabled=true;timerOn=true;ta.classList.add('timing');ta.focus();tid=every(()=>{remaining--;timer.textContent=fmt(Math.max(0,remaining));timer.classList.toggle('low',remaining<=warnAt);
     if(remaining===warnAt)msg.textContent=`${warnAt/60} minutes left. Check every task and proofread.`;
     if(remaining<=0){clearInterval(tid);ta.readOnly=true;submit(true)}},1000)});
   async function submit(auto){const n=count();if(n<15&&!auto){msg.textContent='Write at least a few sentences before submitting.';return}
