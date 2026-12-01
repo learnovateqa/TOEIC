@@ -166,7 +166,7 @@ textarea.write{width:100%;min-height:300px;resize:vertical;padding:14px;border:1
 .wc{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
 .wc.ok{color:var(--good)}.wc.bad{color:var(--bad)}
 .prompt{background:var(--blue);border-radius:12px;padding:14px 16px;font-size:14.5px;font-weight:500}
-.prompt ul{margin:8px 0 0;padding-left:20px}
+.prompt ul{margin:8px 0 0;padding-left:20px}.prompt .mailbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:400}.prompt .mailbox p{margin:6px 0}.sp-read{font-weight:400;line-height:1.6;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .rubric label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:4px}
 .rubric select{padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
@@ -981,6 +981,7 @@ nav.main a:not([aria-current="page"]):hover{background:color-mix(in srgb,var(--s
 <script src="assets/photo-scenes.js"></script>
 <script src="practice/listening.js"></script>
 <script src="practice/reading.js"></script>
+<script src="practice/speaking-writing.js"></script>
 <script>
 /* ---------- settings ---------- */
 const CONFIG={
@@ -1290,9 +1291,9 @@ const TEST_MAP={
  W:{name:'Writing',time:'about 60 min',count:'8 questions',parts:[['Q1–5 · Write a sentence based on a picture','8 min for all 5','Use both given words in one sentence.'],['Q6–7 · Respond to a written request','10 min each','Answer an email and do every task it asks.'],['Q8 · Write an opinion essay','30 min','Typically 300 words or more.']],tip:'Typed on a computer. Q1–5 are rated 0–3, Q6–7 0–4 and Q8 0–5. Scaled score 0–200.'}};
 
 /* ---------- practice content: Listening and Reading sets in practice/*.js; Speaking and Writing tasks added with their tools ---------- */
-const QUIZ=Object.assign({},window.QUIZ_DATA||{}),WRITE={},SPEAK={};
+const QUIZ=Object.assign({},window.QUIZ_DATA||{}),WRITE=Object.assign({},window.WRITE_DATA||{}),SPEAK=Object.assign({},window.SPEAK_DATA||{});
 // Study Hub steps for each session (Speaking and Writing steps are added with their tools)
-Object.entries({1:['DL','DR','DIAG'],2:['L1','L2','L3'],3:['L4','L5','L6','L7'],4:['R1','R2','R3'],5:['R4','R5','G1'],6:['R6','R7','R8'],7:['R9','R10'],8:['V1','V2','V3'],12:['D1','READY']}).forEach(([n,t])=>{SESSIONS[n-1].tools=t});
+Object.entries({1:['DL','DR','DS1','DS2','DW','DIAG'],2:['L1','L2','L3'],3:['L4','L5','L6','L7'],4:['R1','R2','R3'],5:['R4','R5','G1'],6:['R6','R7','R8'],7:['R9','R10'],8:['V1','V2','V3'],12:['D1','READY']}).forEach(([n,t])=>{SESSIONS[n-1].tools=t});
 /* ---------- state helpers ---------- */
 const tasksDone=()=>store.get('tasks',{});
 const results=()=>store.get('res',{});
@@ -2042,7 +2043,7 @@ function spPrompt(t){const info=s=>`<p class="mk-info sp-prompt"><span class="i"
   if(n==='7')return `<div class="sp-head">${info('Answer the following question.')}<p class="sp-q">Question: ${esc(pr)}</p></div>`;
   const m=pr.match(/^(.*?)\s*Choose(?: ONE)?:\s*(?:\(A\)\s*)?(.+?),?\s+(?:OR|or \(B\))\s+(.+?)\.?\s*(?:Explain your choice to that person\.)?$/);
   if(n==='6'&&m)return `<div class="sp-head">${info(esc(m[1]))}<p class="sp-q">Choose ONE:<br>EITHER<br>${esc(cap(m[2].replace(/[.,]$/,'')))}.<br>OR<br>${esc(cap(m[3].replace(/\.$/,'')))}.</p></div>`;
-  return `<div class="sp-head">${info(esc(pr))}</div>`}
+  return `<div class="sp-head">${info(esc(pr))}${t.text?`<p class="sp-q sp-read">${esc(t.text)}</p>`:''}</div>`}
 function Speaker(host,s,key){
   stopMic();const t=SPEAK[key];const rk=s.n+':'+key;
   const phases=[];if(t.choose)phases.push(['choose','Selection Time',t.choose]);phases.push(['prep','Preparation Time',t.prep]);phases.push(['speak','Recording…',t.speak]);
@@ -2445,7 +2446,7 @@ function Diag(host){const r=results();const g=k=>r['1:'+k];
   const show=k=>{const v=vals[k];const [b,c]=band(v,k);return `<div class="dg" style="${skv(k)}"><span class="ic">${icon(k,18)}</span><div><b>${SKILL[k]}</b><span class="muted">${v==null?'—':(k==='L'||k==='R'?v+'% correct':(v/20).toFixed(1)+' / 5')}</span></div><span class="rchip ${c}">${b}</span></div>`};
   host.innerHTML=`<div class="tool"><div class="tool-head"><span class="chip hub">Your starting point</span><h3>Diagnostic summary</h3></div>
    <div class="tool-body"><div class="dgrid">${SKILL_ORDER.map(show).join('')}</div>
-   <p class="muted" style="font-size:13px">A starting point for your study plan, not a TOEIC score. Strong ≈ ready to build on · Developing ≈ needs regular practice · Building ≈ start here. Speaking and Writing baselines are added when those Study Hub tasks open.</p>
+   <p class="muted" style="font-size:13px">A starting point for your study plan, not a TOEIC score. Strong ≈ ready to build on · Developing ≈ needs regular practice · Building ≈ start here. Speaking and Writing use your self-scores (or the AI score for your e-mail).</p>
    ${base?`<div class="notice" style="background:var(--hub-soft)">Baseline saved on ${esc(base.date)}. You will compare it in Session 12.</div>`:''}
    <div class="row"><button class="btn primary" id="dg-save" ${ready?'':'disabled'}>${base?'Update my baseline':'Save as my baseline'}</button><span class="muted" style="font-size:13px">${ready?'Your teacher sees this in your progress.':'Finish the Listening and Reading checks above first.'}</span></div></div></div>`;
   const b=host.querySelector('#dg-save');if(b)b.addEventListener('click',()=>{store.set('baseline',{date:new Date().toISOString().slice(0,10),L,R,S,W});const rr=results();rr['1:DIAG']={at:Date.now(),baseline:{L,R,S,W}};store.set('res',rr);Diag(host)})}
