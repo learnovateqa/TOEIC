@@ -148,9 +148,9 @@ section('Welcome');
   const blocks = [
     ['0:00–0:20', 'Map the two tests', 'Listening & Reading · Speaking & Writing', HX.L],
     ['0:20–0:40', 'Explain scoring', '10–990 and 0–200 · no penalty for guessing', HX.R],
-    ['0:40–1:10', 'Walk through every part', 'One sample from each of the 7 L&R parts', HX.S],
-    ['1:10–1:40', 'Teach the error causes', 'Five causes you will log all course', HX.W],
-    ['1:40–2:00', 'Set targets', 'Your score goal and your Study Hub', HX.gold]
+    ['0:40–1:22', 'Try every part', 'L&R Parts 1–7, then each Speaking & Writing task', HX.S],
+    ['1:22–1:45', 'Teach the error causes', 'Five causes you will log all course', HX.W],
+    ['1:45–2:00', 'Set targets', 'Your score goal and your Study Hub', HX.gold]
   ];
   blocks.forEach((b, i) => {
     const y = 1.45 + i * 1.04;
@@ -167,7 +167,7 @@ section('Welcome');
   const items = [
     ['Map', 'Name the 4 Listening parts and 3 Reading parts, with the number of questions and the time.', HX.L],
     ['Score', 'Explain the score ranges and why you should never leave an answer blank.', HX.R],
-    ['Try', 'Answer one real-style question from every Listening and Reading part.', HX.S],
+    ['Try', 'Try every Listening and Reading part, and each Speaking and Writing task.', HX.S],
     ['Diagnose', 'Name the five causes of a mistake: Distractor, Vocabulary, Grammar, Timing, Inference.', HX.W],
     ['Plan', 'Set a target score for each section and know this week’s Study Hub tasks.', HX.gold]
   ];
@@ -355,7 +355,7 @@ dark('Block 2 · How TOEIC is scored', '0:20–0:40 on your plan', 'SECTION DIVI
 
 // =====================================================================
 section('Every part');
-dark('Block 3 · Try every part once', '0:40–1:10 on your plan · Listening Parts 1–4, then Reading Parts 5–7',
+dark('Block 3 · Try every part once', '0:40–1:22 on your plan · Listening Parts 1–4, Reading Parts 5–7, then Speaking & Writing',
   'SECTION DIVIDER. For the Listening items, read the script aloud ONCE at natural speed (or with a student as the second speaker). Do not repeat it: students should feel the “once only” rule. These items are different from the homework diagnostic, so the homework stays a fair check.');
 
 {
@@ -379,7 +379,7 @@ dark('Block 3 · Try every part once', '0:40–1:10 on your plan · Listening Pa
 }
 
 {
-  const s = content('Part 2 · Question-Response', 'PART 2 (0:46). Read ONCE with natural intonation:\nQuestion: “Where should I leave these invoices?”\n(A) Yes, I paid them yesterday.\n(B) Just put them on my desk.\n(C) At the end of the month.\nNothing is printed in the real test: students see only this screen. Ask them to write A, B or C.');
+  const s = content('Part 2 · Question-Response', 'PART 2 (0:45). Read ONCE with natural intonation:\nQuestion: “Where should I leave these invoices?”\n(A) Yes, I paid them yesterday.\n(B) Just put them on my desk.\n(C) At the end of the month.\nNothing is printed in the real test: students see only this screen. Ask them to write A, B or C.');
   card(s, 0.6, 1.45, 7.3, 5.25, HX.Lt);
   T(s, 'What you see in the test:', { x: 0.9, y: 1.6, w: 6.8, h: 0.5, fontSize: 18, color: HX.ink });
   T(s, 'Mark your answer.', { x: 0.9, y: 2.3, w: 6.8, h: 0.8, fontSize: 30, bold: true, fontFace: 'Calibri' });
@@ -408,7 +408,7 @@ const P3Q = [['What are the speakers mainly discussing?', ['A new product', 'A p
   ['What problem does the man mention?', ['A room is unavailable.', 'The client is late.', 'The lights are too bright.', 'Some chairs are missing.'], 0, '“The large room is closed that day.” “Lights” is repeated in C, but the lights are not the problem: they are the reason the room is closed.'],
   ['What will the man probably do next?', ['Send an e-mail', 'Cancel the visit', 'Move some furniture', 'Call a café'], 3, '“I’ll call them now and reserve a table.” “Them” is the café.']];
 {
-  const s = content('Part 3 · Conversations', 'PART 3 (0:52). Give students 15 seconds to READ the three questions first and underline key words (discussing, problem, next). Then read the conversation ONCE with a student:\n' + P3.map(l => l[0] + ': ' + l[1]).join('\n') + '\nStudents answer all three, then next slide.');
+  const s = content('Part 3 · Conversations', 'PART 3 (0:49). Give students 15 seconds to READ the three questions first and underline key words (discussing, problem, next). Then read the conversation ONCE with a student:\n' + P3.map(l => l[0] + ': ' + l[1]).join('\n') + '\nStudents answer all three, then next slide.');
   P3Q.forEach((q, i) => {
     const x = 0.6 + i * 4.1;
     card(s, x, 1.45, 3.9, 5.25, HX.Lt);
@@ -432,7 +432,7 @@ const P4Q = [['Where is the announcement being made?', ['At a train station', 'A
   ['Why has the gate changed?', ['The flight is full.', 'The weather is bad.', 'Work is being done.', 'A plane is late.'], 2, '“The change is due to maintenance work.” Maintenance work = work being done.'],
   ['Who is invited to board first?', ['People with young children', 'Business-class passengers', 'Airline staff', 'Passengers with heavy bags'], 0, '“Passengers traveling with small children are invited to board first.” Small = young.']];
 {
-  const s = content('Part 4 · Talks', 'PART 4 (0:57). Same routine: 15 seconds to read the questions, then read the announcement ONCE:\n' + P4 + '\nNotice the change of gate: TOEIC loves corrections (“not Gate 15”).');
+  const s = content('Part 4 · Talks', 'PART 4 (0:53). Same routine: 15 seconds to read the questions, then read the announcement ONCE:\n' + P4 + '\nNotice the change of gate: TOEIC loves corrections (“not Gate 15”).');
   P4Q.forEach((q, i) => {
     const x = 0.6 + i * 4.1;
     card(s, x, 1.45, 3.9, 5.25, HX.Lt);
@@ -455,7 +455,7 @@ const P5 = [['The manager asked all staff to arrive ______ for the safety traini
   ['Mr. Saleh has been working here ______ fifteen years.', ['since', 'during', 'for', 'ago'], 2, '“For” + a length of time with the present perfect. “Since” needs a starting point (since 2010).'],
   ['Please ______ your receipt in case you need to return the item.', ['keep', 'keeps', 'kept', 'keeping'], 0, 'A request with “Please” uses the base form of the verb: please keep.']];
 {
-  const s = content('Part 5 · Incomplete Sentences', 'PART 5 (1:01). Give 1 minute for all three (about 20 seconds each: that is the real-test pace). Teach the routine: look at the four choices FIRST. Same root with different endings = a word-form question; find the part of speech the blank needs.');
+  const s = content('Part 5 · Incomplete Sentences', 'PART 5 (0:57). Give 1 minute for all three (about 20 seconds each: that is the real-test pace). Teach the routine: look at the four choices FIRST. Same root with different endings = a word-form question; find the part of speech the blank needs.');
   P5.forEach((q, i) => {
     const y = 1.45 + i * 1.75;
     card(s, 0.6, y, 12.1, 1.6, HX.Rt);
@@ -478,7 +478,7 @@ const P6Q = [[['because', 'because of', 'although', 'unless'], 1, '“Because of
   [['Orders placed online will be shipped on Monday.', 'Our new store opened last month.', 'The holiday is celebrated every year.', 'Please update your password regularly.'], 0, 'The text is about the office being closed. Only A tells customers what happens to orders during the closure.'],
   [['contact', 'contacted', 'contacting', 'to contact'], 0, 'After “please” we use the base form of the verb: please contact.']];
 {
-  const s = content('Part 6 · Text Completion', 'PART 6 (1:04). Students read the whole notice, not only the sentence with the blank: question 2 needs a full sentence that fits the text around it. 2 minutes.');
+  const s = content('Part 6 · Text Completion', 'PART 6 (1:00). Students read the whole notice, not only the sentence with the blank: question 2 needs a full sentence that fits the text around it. 2 minutes.');
   card(s, 0.6, 1.45, 5.6, 5.25, HX.soft);
   T(s, [{ text: 'NOTICE TO CUSTOMERS', options: { bold: true, breakLine: true, fontSize: 18 } },
     { text: '\nOur offices will be closed on Thursday ', options: {} }, { text: '__1__', options: { bold: true, color: HX.R } }, { text: ' the national holiday. ', options: {} },
@@ -506,7 +506,7 @@ const P7Q = [['What is the purpose of the e-mail?', ['To announce a new manager'
   ['What should Ms. Novak bring?', ['A parking permit', 'Her laptop', 'A form of photo ID', 'A printed invitation'], 2, '“Please bring a photo ID.” The parking pass is given to her, so A is a distractor.'],
   ['What is suggested about the meeting?', ['It will take place in the afternoon.', 'It will be held online.', 'It has been moved to Friday.', 'It will start after Ms. Novak signs in.'], 3, 'Inference: she must sign in at reception first and then Mr. Haddad meets her. The text does not say this directly.']];
 {
-  const s = content('Part 7 · Reading Comprehension', 'PART 7 (1:07). Read the questions first, then scan the e-mail for each answer. 2–3 minutes. Question 3 is an inference question (“suggested”): the answer is not written in one sentence.');
+  const s = content('Part 7 · Reading Comprehension', 'PART 7 (1:03). Read the questions first, then scan the e-mail for each answer. 2–3 minutes. Question 3 is an inference question (“suggested”): the answer is not written in one sentence.');
   card(s, 0.6, 1.45, 5.6, 5.25, HX.soft);
   T(s, [{ text: 'To: Irina Novak\nFrom: Omar Haddad\nSubject: Your visit on Tuesday', options: { bold: true, breakLine: true, fontSize: 15 } },
     { text: '\nDear Ms. Novak,\nThank you for agreeing to visit our factory on Tuesday at 10 a.m. When you arrive, please park in Lot B; a parking pass will be waiting for you at the gate. Please bring a photo ID, as all visitors must sign in at reception. After you sign in, I will meet you there and take you to the meeting room.\nBest regards,\nOmar Haddad', options: { fontSize: 15 } }],
@@ -519,7 +519,7 @@ const P7Q = [['What is the purpose of the e-mail?', ['To announce a new manager'
   });
 }
 {
-  const s = content('Part 7 · Answers and why', 'PART 7 ANSWERS: B, D, C. Point out the distractor in question 2 (parking pass is mentioned but she does not bring it) and the inference in question 3. This leads straight into Block 4: the causes of mistakes.');
+  const s = content('Part 7 · Answers and why', 'PART 7 ANSWERS: B, D, C. Point out the distractor in question 2 (parking pass is mentioned but she does not bring it) and the inference in question 3. Next: try each Speaking and Writing task.');
   P7Q.forEach((q, i) => {
     const y = 1.45 + i * 1.75;
     card(s, 0.6, y, 12.1, 1.6, i % 2 ? HX.white : HX.soft, { line: i % 2 ? HX.line : undefined });
@@ -529,13 +529,111 @@ const P7Q = [['What is the purpose of the e-mail?', ['To announce a new manager'
   });
 }
 
+// ---------- Speaking & Writing: try each task type (different from the homework baseline) ----------
+const PHOTO = path.join(IMG, 'p1_s1_photo.jpg');
+const timerChips = (s, x, y, items, col) => items.forEach((t, i) => chip(s, x + i * 2.05, y, t, col, HX.white, 1.9));
+{
+  const s = content('Speaking Q1–2 · Read a text aloud', 'SPEAKING Q1–2 (1:08–1:11). Pairs: one reads, one listens for the three marks below, then swap. Give 45 seconds of silent preparation first, like the test. Model the list intonation yourself: “to make, ↗ change, ↗ or cancel ↘ an appointment”. Raters score pronunciation and intonation & stress (0–3 each).');
+  timerChips(s, 0.6, 1.4, ['Prepare 45 s', 'Read 45 s'], HX.S);
+  card(s, 0.6, 1.95, 7.6, 4.75, HX.white);
+  T(s, 'Thank you for calling Westside Dental Clinic. Our office is open Monday to Friday, from eight a.m. to six p.m., and on Saturday mornings. To make, change, or cancel an appointment, press one. For questions about your bill, press two. For all other questions, please stay on the line, and the next available receptionist will help you.',
+    { x: 0.9, y: 2.15, w: 7.0, h: 4.4, fontSize: 23, lineSpacingMultiple: 1.3 });
+  card(s, 8.5, 1.4, 4.2, 5.3, HX.St);
+  T(s, 'Listen for', { x: 8.75, y: 1.55, w: 3.8, h: 0.5, fontSize: 20, bold: true, color: HX.S });
+  T(s, paras([['Pauses ', 'at every comma and period'], ['Lists ', 'rise, rise, fall: make ↗ change ↗ or cancel ↘'], ['Stress ', 'key words: names, days, numbers'], ['Clear endings ', '-s and -ed sounds']], { gap: 12 }), { x: 8.75, y: 2.1, w: 3.75, h: 4.4, fontSize: 16 });
+}
+{
+  const s = content('Speaking Q3–4 · Describe a picture', 'SPEAKING Q3–4 (1:11–1:14). 45 seconds to prepare, 30 seconds to speak. Students use the five steps. Then show the model on the next slide. Tip: in 30 seconds, aim for 5–6 sentences; no need to describe everything.');
+  timerChips(s, 0.6, 1.4, ['Prepare 45 s', 'Speak 30 s'], HX.S);
+  s.addImage({ path: PHOTO, x: 0.6, y: 1.95, w: 7.0, h: 4.67, altText: 'A man in a blue shirt sits at a meeting-room table with papers and a white cup. A whiteboard is behind him.' });
+  card(s, 7.9, 1.4, 4.8, 5.3, HX.St);
+  T(s, 'Five steps', { x: 8.15, y: 1.55, w: 4.3, h: 0.5, fontSize: 20, bold: true, color: HX.S });
+  T(s, paras([['1 Place: ', 'This picture was taken in…'], ['2 Main person: ', 'In the center, I can see…'], ['3 Action: ', 'He is …-ing'], ['4 Details: ', 'On the table / behind him…'], ['5 Feeling: ', 'It looks like…']], { gap: 12 }), { x: 8.15, y: 2.1, w: 4.4, h: 4.5, fontSize: 16 });
+}
+{
+  const s = content('Speaking Q3–4 · Model answer', 'MODEL (1:14). Read it aloud at a natural pace: it takes about 30 seconds. Point out the present continuous for actions (is sitting, is looking) and the place words (in the center, on the table, behind him).');
+  s.addImage({ path: PHOTO, x: 0.6, y: 1.4, w: 4.6, h: 3.07, altText: 'The same meeting-room photo.' });
+  card(s, 5.5, 1.4, 7.2, 5.3, HX.white);
+  T(s, [{ text: 'This picture was taken in a meeting room in an office. ', options: { color: HX.S, bold: true } },
+    { text: 'In the center, I can see a man with short dark hair and a beard. He is wearing a light-blue shirt. ' },
+    { text: 'He is sitting at a wooden table and looking down at some papers. ', options: { bold: true } },
+    { text: 'On the table, there is a white cup on his right. Behind him, there is a large whiteboard, and there is a window on the left. ' },
+    { text: 'It looks like he is preparing for a meeting.', options: { color: HX.S, bold: true } }],
+    { x: 5.8, y: 1.6, w: 6.6, h: 4.9, fontSize: 19, lineSpacingMultiple: 1.25 });
+}
+{
+  const s = content('Speaking Q11 · Express an opinion', 'SPEAKING Q11 (1:14–1:17). 45 seconds to prepare, 60 seconds to speak. Pairs: one speaks, the partner times it and checks the four parts. Raters score Q11 from 0 to 5: a clear opinion, reasons, examples, and language that is easy to follow.');
+  timerChips(s, 0.6, 1.4, ['Prepare 45 s', 'Speak 60 s'], HX.S);
+  card(s, 0.6, 1.95, 12.1, 1.35, HX.St);
+  T(s, '“Do you agree or disagree with the following statement? It is better to learn a new work skill in a class with a teacher than by yourself online. Give reasons and examples to support your opinion.”', { x: 0.85, y: 1.95, w: 11.6, h: 1.35, fontSize: 18, valign: 'middle', italic: true });
+  [['Opinion', 'I agree that… / In my opinion…'], ['Reason 1 + example', 'First, … For example, when I…'], ['Reason 2 + example', 'Second, … Last year, …'], ['Conclusion', 'That is why I believe…']].forEach((r, i) => {
+    const x = 0.6 + i * 3.07;
+    card(s, x, 3.55, 2.9, 3.15, HX.white);
+    dot(s, x + 0.2, 3.75, 0.6, HX.S, String(i + 1), HX.white, 18);
+    T(s, r[0], { x: x + 0.2, y: 4.45, w: 2.5, h: 0.8, fontSize: 18, bold: true });
+    T(s, r[1], { x: x + 0.2, y: 5.25, w: 2.5, h: 1.3, fontSize: 15, color: HX.ink, italic: true });
+  });
+}
+{
+  const s = content('Writing Q1–5 · Write a sentence based on a picture', 'WRITING Q1–5 (1:17–1:19). Students write ONE sentence for each pair of words. Rules: use both words, in any order; you may change the word form (sit → sitting). Possible answers: 1) The man is sitting at a table. 2) There is a cup next to his papers. 3) He is looking at some documents in a meeting room. Raters score 0–3: grammar, and how well the sentence matches the picture.');
+  timerChips(s, 0.6, 1.4, ['8 min for Q1–5', 'Rated 0–3'], HX.W);
+  s.addImage({ path: PHOTO, x: 0.6, y: 1.95, w: 6.4, h: 4.27, altText: 'The same meeting-room photo.' });
+  card(s, 7.3, 1.95, 5.4, 4.75, HX.Wt);
+  T(s, 'One sentence for each pair:', { x: 7.55, y: 2.1, w: 4.9, h: 0.5, fontSize: 18, bold: true, color: HX.W });
+  [['1', 'sit  /  table'], ['2', 'cup  /  next to'], ['3', 'look at  /  because']].forEach((r, i) => {
+    const y = 2.75 + i * 0.95;
+    card(s, 7.55, y, 4.9, 0.8, HX.white);
+    dot(s, 7.7, y + 0.15, 0.5, HX.W, r[0], HX.white, 15);
+    T(s, r[1], { x: 8.35, y, w: 4.0, h: 0.8, fontSize: 20, bold: true, valign: 'middle' });
+  });
+  T(s, 'Use both words, in any order. You can change the word form.', { x: 7.55, y: 5.65, w: 4.9, h: 0.9, fontSize: 14.5, color: HX.ink });
+}
+{
+  const s = content('Writing Q1–5 · Possible answers', 'ANSWERS (1:19). Many answers are correct. For number 3, “because” is the hard word: it needs a reason with a subject and a verb.');
+  [['sit / table', 'The man is sitting at a table in a meeting room.'], ['cup / next to', 'There is a white cup next to his papers.'], ['look at / because', 'He is looking at the papers because he has a meeting soon.']].forEach((r, i) => {
+    const y = 1.45 + i * 1.5;
+    card(s, 0.6, y, 12.1, 1.32, HX.white);
+    chip(s, 0.85, y + 0.47, (i + 1) + ' · ' + r[0], HX.W, HX.white, 2.6);
+    T(s, r[1], { x: 3.7, y, w: 8.8, h: 1.32, fontSize: 21, valign: 'middle', bold: true });
+  });
+  card(s, 0.6, 6.1, 12.1, 0.6, HX.goldT);
+  T(s, 'Check: both words used · one complete sentence · it matches the picture', { x: 0.85, y: 6.1, w: 11.6, h: 0.6, fontSize: 16, valign: 'middle' });
+}
+{
+  const s = content('Writing Q6–7 · Respond to a written request', 'WRITING Q6–7 (1:19–1:21). Do not write the whole e-mail in class: students circle the THREE tasks in the directions and plan one line for each. Missing a task is the most common reason for a low score (0–4). Homework has a different e-mail on the site.');
+  timerChips(s, 0.6, 1.4, ['10 min', 'Rated 0–4'], HX.W);
+  card(s, 0.6, 1.95, 7.0, 4.75, HX.white);
+  T(s, [{ text: 'From: Sara Malik, Office Manager\nTo: All staff\nSubject: Our new break room', options: { bold: true, breakLine: true, fontSize: 15 } },
+    { text: '\nNext month, we will turn the empty room on the second floor into a break room for staff. We have a small budget for furniture and equipment, and we would like your ideas before we place the order.', options: { fontSize: 16 } }],
+    { x: 0.85, y: 2.1, w: 6.5, h: 3.2, lineSpacingMultiple: 1.15 });
+  card(s, 0.85, 5.3, 6.5, 1.25, HX.Wt);
+  T(s, [{ text: 'Directions: ', options: { bold: true } }, { text: 'Respond as an employee. Make TWO suggestions for the room and ask ONE question.' }], { x: 1.0, y: 5.3, w: 6.2, h: 1.25, fontSize: 15.5, valign: 'middle' });
+  card(s, 7.9, 1.95, 4.8, 4.75, HX.Wt);
+  T(s, 'Plan', { x: 8.15, y: 2.1, w: 4.3, h: 0.5, fontSize: 20, bold: true, color: HX.W });
+  T(s, paras([['Greeting: ', 'Dear Ms. Malik,'], ['Purpose: ', 'Thank you for asking…'], ['Suggestion 1: ', 'It would be great to have…'], ['Suggestion 2: ', 'Could we also add…?'], ['Question: ', 'When will the room open?'], ['Closing: ', 'Best regards, + name']], { gap: 9 }), { x: 8.15, y: 2.65, w: 4.4, h: 3.95, fontSize: 15 });
+}
+{
+  const s = content('Writing Q8 · Write an opinion essay', 'WRITING Q8 (1:21–1:22). Show the plan only; students write a full essay in Session 11 and in the mock tests. Rated 0–5: a clear opinion, well-organised reasons and examples, and accurate language. 300 words is the minimum: plan for 5 minutes, write for 20, check for 5.');
+  timerChips(s, 0.6, 1.4, ['30 min', '300+ words', 'Rated 0–5'], HX.W);
+  card(s, 0.6, 1.95, 12.1, 1.1, HX.Wt);
+  T(s, '“Some companies let employees choose their own working hours. Do you think this is a good idea? Give reasons and examples to support your opinion.”', { x: 0.85, y: 1.95, w: 11.6, h: 1.1, fontSize: 18, valign: 'middle', italic: true });
+  [['Introduction', 'Restate the question + your opinion', '≈ 50 words'], ['Reason 1', 'Topic sentence + example or experience', '≈ 90 words'], ['Reason 2', 'Topic sentence + example or experience', '≈ 90 words'], ['Conclusion', 'Repeat your opinion in new words', '≈ 50 words']].forEach((r, i) => {
+    const x = 0.6 + i * 3.07;
+    card(s, x, 3.3, 2.9, 3.4, HX.white);
+    dot(s, x + 0.2, 3.5, 0.6, HX.W, String(i + 1), HX.white, 18);
+    T(s, r[0], { x: x + 0.2, y: 4.2, w: 2.5, h: 0.6, fontSize: 18, bold: true });
+    T(s, r[1], { x: x + 0.2, y: 4.8, w: 2.5, h: 1.2, fontSize: 15, color: HX.ink });
+    T(s, r[2], { x: x + 0.2, y: 6.05, w: 2.5, h: 0.45, fontSize: 14, bold: true, color: HX.W });
+  });
+}
+
 // =====================================================================
 section('Error causes');
-dark('Block 4 · Why do we get answers wrong?', '1:10–1:40 on your plan · five causes you will log all course',
+dark('Block 4 · Why do we get answers wrong?', '1:22–1:45 on your plan · five causes you will log all course',
   'SECTION DIVIDER. Ask: “Think of one question you got wrong in the last 30 minutes. Why did you get it wrong?” Take a few answers; most will say “I don’t know”. This block gives them the words.');
 
 {
-  const s = content('The five error causes', 'FIVE CAUSES (1:12). Every mistake in the Study Hub goes into the Error Log with one of these causes. The site chooses one automatically, and students can change it. After a few sessions, the Error Log shows each student their top cause, and that tells us what to practise.');
+  const s = content('The five error causes', 'FIVE CAUSES (1:23). Every mistake in the Study Hub goes into the Error Log with one of these causes. The site chooses one automatically, and students can change it. After a few sessions, the Error Log shows each student their top cause, and that tells us what to practise.');
   const cs = [['D', 'Distractor', 'You chose an answer that repeated something you heard or read, but it did not answer the question.', HX.L],
     ['V', 'Vocabulary', 'The answer said the same idea in different words, or you did not know a key word.', HX.R],
     ['G', 'Grammar', 'The question tested word form or sentence structure (Reading Parts 5–6).', HX.S],
@@ -551,7 +649,7 @@ dark('Block 4 · Why do we get answers wrong?', '1:10–1:40 on your plan · fiv
 }
 
 {
-  const s = content('Name the cause', 'ACTIVITY (1:20–1:30). Pairs decide the cause for each student mistake. 5 minutes, then check on the next slide. Answers: 1 Distractor, 2 Vocabulary, 3 Grammar, 4 Timing, 5 Inference.');
+  const s = content('Name the cause', 'ACTIVITY (1:28–1:35). Pairs decide the cause for each student mistake. 5 minutes, then check on the next slide. Answers: 1 Distractor, 2 Vocabulary, 3 Grammar, 4 Timing, 5 Inference.');
   [['Layla heard “Where should I leave these invoices?” and chose “Yes, I paid them yesterday” because she heard a word about invoices.'],
     ['Faisal did not choose “Work is being done” because he did not know that “maintenance” means repair work.'],
     ['Noor chose “punctual” for “arrive ______”.'],
@@ -566,7 +664,7 @@ dark('Block 4 · Why do we get answers wrong?', '1:10–1:40 on your plan · fiv
 }
 
 {
-  const s = content('Name the cause: answers and fixes', 'ANSWERS (1:30–1:35). For each cause, give the fix. These tips are the same ones the Error Log shows under “How to fix”.');
+  const s = content('Name the cause: answers and fixes', 'ANSWERS (1:35–1:40). For each cause, give the fix. These tips are the same ones the Error Log shows under “How to fix”.');
   [['Distractor', 'Repeated idea, wrong answer', 'The right answer usually paraphrases. Match the question word first.', HX.L],
     ['Vocabulary', '“maintenance” → “work being done”', 'Keep a list of word pairs: what you heard → how the answer said it.', HX.R],
     ['Grammar', 'arrive + adverb → punctually', 'Look at the four choices first; find the part of speech the blank needs.', HX.S],
@@ -581,7 +679,7 @@ dark('Block 4 · Why do we get answers wrong?', '1:10–1:40 on your plan · fiv
 }
 
 {
-  const s = content('Your Error Log on the course website', 'ERROR LOG DEMO (1:35–1:40). Sign in as a test student on the site and open Error Log. Show: each missed question appears with the correct answer, the reason, and a cause marked “auto”; students can change the cause; “How to fix” gives the tip. Tell them: after every Study Hub set, spend 2 minutes on the Error Log.');
+  const s = content('Your Error Log on the course website', 'ERROR LOG DEMO (1:40–1:45). Sign in as a test student on the site and open Error Log. Show: each missed question appears with the correct answer, the reason, and a cause marked “auto”; students can change the cause; “How to fix” gives the tip. Tell them: after every Study Hub set, spend 2 minutes on the Error Log.');
   const steps = [['1', 'Do a Study Hub set', 'Every missed question is saved automatically.'], ['2', 'Check the cause', 'The site picks one (marked auto). Change it if it does not fit.'],
     ['3', 'Read “How to fix”', 'The right answer, why it is right, and a tip for that cause.'], ['4', 'Watch your pattern', 'Your top cause shows what to practise next.']];
   steps.forEach((st, i) => {
@@ -596,10 +694,10 @@ dark('Block 4 · Why do we get answers wrong?', '1:10–1:40 on your plan · fiv
 
 // =====================================================================
 section('Targets and homework');
-dark('Block 5 · Set your targets', '1:40–2:00 on your plan', 'SECTION DIVIDER. Open the Score Goal Planner on the Session 1 Live tab.');
+dark('Block 5 · Set your targets', '1:45–2:00 on your plan', 'SECTION DIVIDER. Open the Score Goal Planner on the Session 1 Live tab.');
 
 {
-  const s = content('Set a target for each section', 'TARGETS (1:41–1:50). Use the requirements students named in the warm-up. Students enter their targets in the Score Goal Planner, then save them on their dashboard (the “Set your target scores” task). If a student does not know the required score, they enter an estimate today and ask their employer or university this week.');
+  const s = content('Set a target for each section', 'TARGETS (1:46–1:52). Use the requirements students named in the warm-up. Students enter their targets in the Score Goal Planner, then save them on their dashboard (the “Set your target scores” task). If a student does not know the required score, they enter an estimate today and ask their employer or university this week.');
   const st = [['1', 'Find the requirement', 'Which test, which score, and the deadline, from your employer or university.'], ['2', 'Split it by section', 'Listening and Reading each have 5–495. Many people are stronger in one: plan for that.'],
     ['3', 'Enter it on the site', 'Score Goal Planner, then your dashboard. We track progress against it all course.']];
   st.forEach((x0, i) => {
@@ -618,7 +716,7 @@ dark('Block 5 · Set your targets', '1:40–2:00 on your plan', 'SECTION DIVIDER
 }
 
 {
-  const s = content('Your Study Hub this week: the diagnostic', 'HOMEWORK (1:50–1:55). Show the Session 1 Study Hub tab on the site. The diagnostic is the starting point; the same tasks are repeated in Session 12 so students can see their progress. Tell them to do the Listening Check somewhere quiet with headphones, because the audio plays once.');
+  const s = content('Your Study Hub this week: the diagnostic', 'HOMEWORK (1:52–1:56). Show the Session 1 Study Hub tab on the site. The diagnostic is the starting point; the same tasks are repeated in Session 12 so students can see their progress. Tell them to do the Listening Check somewhere quiet with headphones, because the audio plays once.');
   const tasks = [['Set your target scores', 'Score Goal Planner → dashboard', HX.gold], ['Take the Listening Check', 'One question from each part · audio plays once', HX.L],
     ['Take the Reading Check', 'Parts 5, 6 and 7 · timed', HX.R], ['Record your Speaking baseline', 'A read-aloud and an opinion answer · keep it for Session 12', HX.S],
     ['Write your baseline e-mail', 'Respond to a written request in 10 minutes', HX.W], ['Save your starting point and tag your errors', 'Save the summary, then check each miss in the Error Log', HX.navy]];
@@ -633,7 +731,7 @@ dark('Block 5 · Set your targets', '1:40–2:00 on your plan', 'SECTION DIVIDER
 }
 
 {
-  const s = content('Exit ticket', 'EXIT TICKET (1:55–1:58). Students answer on paper or in the chat. Answers: 1) 100 questions, about 45 minutes, four parts; 2) never: there is no penalty, so always guess; 3) any of Distractor, Vocabulary, Grammar, Timing, Inference with a correct example. Then go back to the outcomes slide and let students tick what they can do.');
+  const s = content('Exit ticket', 'EXIT TICKET (1:56–1:58). Students answer on paper or in the chat. Answers: 1) 100 questions, about 45 minutes, four parts; 2) never: there is no penalty, so always guess; 3) any of Distractor, Vocabulary, Grammar, Timing, Inference with a correct example. Then go back to the outcomes slide and let students tick what they can do.');
   [['1', 'How many questions are in Listening, and how many parts?'], ['2', 'When should you leave an answer blank?'], ['3', 'Name two error causes and give an example of each.']].forEach((q, i) => {
     const y = 1.6 + i * 1.6;
     card(s, 0.6, y, 12.1, 1.35, i === 1 ? HX.goldT : HX.soft);

@@ -97,7 +97,7 @@ async function run({ name, viewport, scheme, mobile }) {
   await page.click('#login-btn');
   await page.waitForSelector('.skills4');
   await check(page, `${name} student dashboard`);
-  for (const h of ['syllabus', 'mocks', 'log', 'messages', 'templates', 'help', 'help-faq']) await go(h);
+  for (const h of ['syllabus', 'mocks', 'log', 'messages', 'templates', 'help', 'help-faq', 'words']) await go(h);
   for (let n = 1; n <= 12; n++) {
     await go('session-' + n, `session-${n} live`);
     await page.click('#tab-hub');
