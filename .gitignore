@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+# teacher-only files (answers): never publish on the site
+downloads/*Teacher-Guide*.pdf
+downloads/_tg.html

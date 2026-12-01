@@ -519,7 +519,7 @@ const P7Q = [['What is the purpose of the e-mail?', ['To announce a new manager'
   });
 }
 {
-  const s = content('Part 7 · Answers and why', 'PART 7 ANSWERS: B, D, C. Point out the distractor in question 2 (parking pass is mentioned but she does not bring it) and the inference in question 3. Next: try each Speaking and Writing task.');
+  const s = content('Part 7 · Answers and why', 'PART 7 ANSWERS: B, C, D. Point out the distractor in question 2 (parking pass is mentioned but she does not bring it) and the inference in question 3. Next: try each Speaking and Writing task.');
   P7Q.forEach((q, i) => {
     const y = 1.45 + i * 1.75;
     card(s, 0.6, y, 12.1, 1.6, i % 2 ? HX.white : HX.soft, { line: i % 2 ? HX.line : undefined });
