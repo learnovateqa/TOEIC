@@ -167,6 +167,17 @@ textarea.write{width:100%;min-height:300px;resize:vertical;padding:14px;border:1
 .wc.ok{color:var(--good)}.wc.bad{color:var(--bad)}
 .prompt{background:var(--blue);border-radius:12px;padding:14px 16px;font-size:14.5px;font-weight:500}
 [id^=help-]{scroll-margin-top:140px}
+.sk-sub{font-size:12.5px;line-height:1.35;white-space:nowrap}
+@media (min-width:761px){header.bar .wrap{flex-wrap:nowrap}nav.main{flex-wrap:nowrap}nav.main a,#signout,.sync{white-space:nowrap}.sync{flex:none}}
+@media (min-width:761px){.brand-t b,.brand-t>span:first-child{white-space:nowrap}}
+@media (min-width:761px) and (max-width:920px){header.bar .brand-t{display:none}}
+@media (min-width:761px) and (max-width:1120px){header.bar .brand-t small{display:none}nav.main a{padding:6px 9px;font-size:13.5px}header.bar .sync{font-size:0!important;padding:7px!important;gap:0!important}header.bar .sync::before{width:10px;height:10px}}
+.help-fab{position:fixed;right:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:#14213D;color:#fff;text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(20,33,61,.28);transition:transform .15s,box-shadow .15s}
+.help-fab:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,33,61,.34)}
+.help-fab span{width:30px;height:30px;border-radius:50%;background:#F5B700;color:#14213D;display:grid;place-items:center;font-weight:800;font-size:17px}
+:root[data-theme="dark"] .help-fab{background:#fff;color:#14213D}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .help-fab{background:#fff;color:#14213D}}
+@media (max-width:760px){.help-fab{right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:6px}.help-fab b{display:none}}
+@media print{.help-fab{display:none}}
 .prompt ul{margin:8px 0 0;padding-left:20px}.prompt .mailbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:400}.prompt .mailbox p{margin:6px 0}.sp-read{font-weight:400;line-height:1.6;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .rubric label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:4px}
@@ -969,11 +980,11 @@ nav.main a:not([aria-current="page"]):hover{background:color-mix(in srgb,var(--s
     <a href="#teacher" data-nav="teacher" id="nav-teacher-a" hidden><svg class="nic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.6.8 2.6 2.6 3 5.5"/></svg><span id="nav-teacher">Teacher Portal</span></a>
   </nav>
   <span id="sync" class="sync" hidden></span>
-  <a class="ibtn ext" href="#help" aria-label="How to use" title="How to use this website"><span aria-hidden="true">❓</span><span>How to use</span></a>
   <a class="ibtn" href="#teacher" id="tp-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Teacher portal</span></a>
   <button class="ibtn" id="signout" hidden>Sign out</button>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
+<a class="help-fab" href="#help" aria-label="How to use this website" title="How to use this website"><span aria-hidden="true">?</span><b>How to use</b></a>
 <footer><div class="wrap"><p class="foot1">© 2026 Elevate with Ms. Maria · Learnovate Qatar · <a href="#teacher">Teacher portal</a> · <a href="#help">❓ How to use</a></p><p>TOEIC Prep Course · Elevate with Ms. Maria · Learnovate Qatar is an independent prep course. It is not affiliated with or endorsed by ETS. TOEIC is a registered trademark of ETS. All practice questions, passages, audio scripts and sample answers are original. Your practice saves to your class with your personal access code.</p></div></footer>
 
 <script src="assets/scenes.js"></script>
@@ -1034,7 +1045,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function updateSyncBadge(){const el=document.getElementById('sync');if(!el)return;
   const M={local:['Not signed in',''],saving:['Saving…','wait'],synced:['Saved to your class','ok'],teacher:['Teacher','ok'],
     offline:['Offline · saved on this device','warn'],revoked:['Access code no longer active','warn']};
-  const [t,c]=M[cloud.code?cloud.state:(cloud.tpass?'teacher':'local')]||M.local;el.textContent=t;el.className='sync '+c}
+  const [t,c]=M[cloud.code?cloud.state:(cloud.tpass?'teacher':'local')]||M.local;el.textContent=t;el.title=t;el.setAttribute('aria-label',t);el.className='sync '+c}
 function renderNav(){const signed=!!(cloud.code||cloud.tpass);
   document.querySelector('nav.main').hidden=!signed;document.getElementById('nav-teacher-a').hidden=!cloud.tpass;
   document.getElementById('signout').hidden=!signed;document.getElementById('tp-btn').hidden=signed;document.getElementById('sync').hidden=!signed;document.getElementById('nav-msg').hidden=!cloud.code;
@@ -1329,6 +1340,9 @@ function skillScores(r){r=r||results();const out={L:[],R:[],W:[],S:[]};
     else if(/^M\d+L$/.test(tool)&&v.pct!=null)out.L.push(v.pct);else if(/^M\d+R$/.test(tool)&&v.pct!=null)out.R.push(v.pct);
     else if(WRITE[tool]&&v.self)out.W.push(v.self);else if(SPEAK[tool]&&v.self)out.S.push(v.self);}
   return out}
+// practice steps for one skill across every session (Session 1 diagnostic included)
+function toolSkill(t){const q=QUIZ[t];if(q)return q.kind==='listen'?'L':'R';if(SPEAK[t])return 'S';if(WRITE[t])return 'W';return ''}
+function skillSteps(k){const res=results();let done=0,total=0;SESSIONS.forEach(s=>stepTools(s).forEach(t=>{if(toolSkill(t)!==k)return;total++;if(res[s.n+':'+t])done++}));return {done,total}}
 const sessLabel=v=>/^\d+$/.test(String(v))?'S'+v:String(v);
 /* ---------- Automatic error causes ----------
    Every wrong answer gets a cause the moment it is logged; the student can change it.
@@ -1526,10 +1540,10 @@ function Dashboard(){
   ${QuickTiles()}
   <section>
     <div class="secthead"><h2>Your four skills</h2><span class="muted" style="font-size:13px">Pick the score your job or school asks for</span></div>
-    <div class="skills4">${SKILL_ORDER.map(k=>{const ss=SKSESS[k].map(n=>SESSIONS[n-1]);const d=ss.reduce((a,x)=>a+sessionProgress(x).done,0),t=ss.reduce((a,x)=>a+sessionProgress(x).total,0);
+    <div class="skills4">${SKILL_ORDER.map(k=>{const st=skillSteps(k),d=st.done,t=st.total;
       const opts=TG_OPTS[k].includes(+tg[k])?TG_OPTS[k]:TG_OPTS[k].concat(+tg[k]).sort((a,b)=>a-b);
       return `<div class="skcard" style="${skv(k)}">
-        <div class="row" style="flex-wrap:nowrap"><span class="ic">${icon(k)}</span><div style="min-width:0"><h3>${SKILL[k]}</h3><div class="muted" style="font-size:12.5px">Session${SKSESS[k].length>1?'s':''} ${SKSESS[k][0]}${SKSESS[k].length>1?'–'+SKSESS[k][SKSESS[k].length-1]:''} · scale ${SCALE[k]}</div></div></div>
+        <div class="row" style="flex-wrap:nowrap"><span class="ic">${icon(k)}</span><div style="min-width:0"><h3>${SKILL[k]}</h3><div class="muted sk-sub">Session${SKSESS[k].length>1?'s':''} ${SKSESS[k][0]}${SKSESS[k].length>1?'–'+SKSESS[k][SKSESS[k].length-1]:''}</div><div class="muted sk-sub">Scale ${SCALE[k]}</div></div></div>
         <label class="tsel" for="tg-${k}">Target score<select id="tg-${k}" data-target="${k}">${opts.map(v=>`<option ${+tg[k]===v?'selected':''}>${v}</option>`).join('')}</select></label>
         <div class="score">${scoreLine(k)}${(()=>{const ml=latestMock(k);return ml?`<div style="font-size:12.5px;margin-top:2px">Latest mock: <b>${ml.scaled}</b> <span class="muted">(${esc(ml.title)})</span></div>`:''})()}</div>
         <div><div class="row" style="justify-content:space-between;font-size:12px;margin-bottom:4px"><span class="muted">Practice steps</span><span>${d}/${t}</span></div><div class="bar-track" style="background:var(--surface)"><div class="bar-fill" style="width:${t?d/t*100:0}%;background:var(--ci)"></div></div></div>
