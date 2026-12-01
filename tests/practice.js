@@ -51,6 +51,8 @@ async function playThrough(page, tool, sel, value) {
   assert.ok(res && res.total === 10, 'Part 2 set was not scored');
   const spoken = await page.evaluate(() => window.__spoken.join(' | '));
   assert.ok(/Number 1\./.test(spoken) && /C\. /.test(spoken) && !/D\. /.test(spoken), 'Part 2 should read three choices, A–C');
+  const lone = await page.evaluate(() => window.__spoken.filter(t => /^[A-D]\.?$/.test(t.trim())));
+  assert.equal(lone.length, 0, 'each answer letter is spoken together with its option, never alone');
   const log1 = await page.evaluate(() => store.get('log', []));
   assert.equal(log1.length, 10 - res.score);
   assert.ok(log1.every(e => e.cause && e.auto && e.why && e.part === 2), 'Error Log entries need part, why and a cause');
@@ -59,6 +61,8 @@ async function playThrough(page, tool, sel, value) {
   // Listening Part 1 with photos (four statements, A–D)
   await openStep(page, 2, 'L1');
   await page.waitForSelector('#tool-L1 .lt-photo svg, #tool-L1 .lt-photo img', { timeout: 15000 });
+  await page.evaluate(() => refreshIf(['session']));  // a background refresh must not stop the audio
+  assert.ok(await page.$('#tool-L1 .lt-screen'), 'a background refresh stopped the listening test');
   await playThrough(page, 'L1', '.lt-let', 3);
   const r1 = await page.evaluate(() => results()['2:L1']);
   assert.equal(r1.total, 6);
