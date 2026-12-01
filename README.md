@@ -13,7 +13,8 @@ index.html              the whole website (app and design)
 practice/listening.js   Study Hub Listening sets (Parts 1–4)
 practice/reading.js     Study Hub Reading sets (Parts 5–7) and drills
 assets/scenes.js        the picture kit for photos (Part 1, Speaking, Writing)
-assets/practice-scenes.js  the practice photos
+assets/practice-scenes.js  the practice drawings
+assets/photo-scenes.js  realistic photos that replace drawings (files in assets/photos/)
 apps-script/Code.gs     the backend you paste into Google Apps Script
 tests/                  Playwright checks with a stand-in backend (for development)
 ```

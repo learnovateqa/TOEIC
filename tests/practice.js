@@ -58,7 +58,7 @@ async function playThrough(page, tool, sel, value) {
 
   // Listening Part 1 with photos (four statements, A–D)
   await openStep(page, 2, 'L1');
-  await page.waitForSelector('#tool-L1 .lt-photo svg', { timeout: 15000 });
+  await page.waitForSelector('#tool-L1 .lt-photo svg, #tool-L1 .lt-photo img', { timeout: 15000 });
   await playThrough(page, 'L1', '.lt-let', 3);
   const r1 = await page.evaluate(() => results()['2:L1']);
   assert.equal(r1.total, 6);
