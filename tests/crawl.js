@@ -84,18 +84,20 @@ async function run({ name, viewport, scheme, mobile }) {
   await page.fill('#sm-body', 'Welcome to the course!');
   await page.click('#sm-send');
   await page.waitForTimeout(300);
-  for (const h of ['home', 'syllabus', 'mocks', 'templates', 'teacher']) await go(h);
+  for (const h of ['home', 'syllabus', 'mocks', 'templates', 'help', 'teacher']) await go(h);
   for (let n = 1; n <= 12; n++) await go('session-' + n);
   await page.click('#signout');
   await page.waitForTimeout(300);
 
   // ---- student ----
   await go('home', 'login page');
+  await go('help', 'help page signed out');
+  await go('home', 'login page again');
   await page.fill('#login-code', code);
   await page.click('#login-btn');
   await page.waitForSelector('.skills4');
   await check(page, `${name} student dashboard`);
-  for (const h of ['syllabus', 'mocks', 'log', 'messages', 'templates']) await go(h);
+  for (const h of ['syllabus', 'mocks', 'log', 'messages', 'templates', 'help', 'help-faq']) await go(h);
   for (let n = 1; n <= 12; n++) {
     await go('session-' + n, `session-${n} live`);
     await page.click('#tab-hub');

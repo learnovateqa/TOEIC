@@ -166,6 +166,7 @@ textarea.write{width:100%;min-height:300px;resize:vertical;padding:14px;border:1
 .wc{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
 .wc.ok{color:var(--good)}.wc.bad{color:var(--bad)}
 .prompt{background:var(--blue);border-radius:12px;padding:14px 16px;font-size:14.5px;font-weight:500}
+[id^=help-]{scroll-margin-top:140px}
 .prompt ul{margin:8px 0 0;padding-left:20px}.prompt .mailbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:400}.prompt .mailbox p{margin:6px 0}.sp-read{font-weight:400;line-height:1.6;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .rubric label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:4px}
@@ -968,13 +969,12 @@ nav.main a:not([aria-current="page"]):hover{background:color-mix(in srgb,var(--s
     <a href="#teacher" data-nav="teacher" id="nav-teacher-a" hidden><svg class="nic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.6.8 2.6 2.6 3 5.5"/></svg><span id="nav-teacher">Teacher Portal</span></a>
   </nav>
   <span id="sync" class="sync" hidden></span>
-  <a class="ibtn ext" href="https://learnovateqa.github.io/the-english-academy/dictionary/" aria-label="Dictionary" target="_blank" rel="noopener" title="Dictionary & Thesaurus: English ⇄ Spanish, Bengali, Malayalam, Arabic"><span aria-hidden="true">📖</span><span>Dictionary</span></a>
-  <a class="ibtn ext" href="https://learnovateqa.github.io/the-english-academy/guide/" aria-label="How to use" target="_blank" rel="noopener" title="How to use The English Academy websites"><span aria-hidden="true">❓</span><span>How to use</span></a>
+  <a class="ibtn ext" href="#help" aria-label="How to use" title="How to use this website"><span aria-hidden="true">❓</span><span>How to use</span></a>
   <a class="ibtn" href="#teacher" id="tp-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Teacher portal</span></a>
   <button class="ibtn" id="signout" hidden>Sign out</button>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
-<footer><div class="wrap"><p class="foot1">© 2026 Elevate with Ms. Maria · Learnovate Qatar · <a href="#teacher">Teacher portal</a> · <a href="https://learnovateqa.github.io/the-english-academy/dictionary/" target="_blank" rel="noopener">📖 Dictionary & Thesaurus</a> · <a href="https://learnovateqa.github.io/the-english-academy/guide/" target="_blank" rel="noopener">❓ How to use</a></p><p>TOEIC Prep Course · Elevate with Ms. Maria · Learnovate Qatar is an independent prep course. It is not affiliated with or endorsed by ETS. TOEIC is a registered trademark of ETS. All practice questions, passages, audio scripts and sample answers are original. Your practice saves to your class with your personal access code.</p></div></footer>
+<footer><div class="wrap"><p class="foot1">© 2026 Elevate with Ms. Maria · Learnovate Qatar · <a href="#teacher">Teacher portal</a> · <a href="#help">❓ How to use</a></p><p>TOEIC Prep Course · Elevate with Ms. Maria · Learnovate Qatar is an independent prep course. It is not affiliated with or endorsed by ETS. TOEIC is a registered trademark of ETS. All practice questions, passages, audio scripts and sample answers are original. Your practice saves to your class with your personal access code.</p></div></footer>
 
 <script src="assets/scenes.js"></script>
 <script src="assets/practice-scenes.js"></script>
@@ -1039,7 +1039,7 @@ function renderNav(){const signed=!!(cloud.code||cloud.tpass);
   document.querySelector('nav.main').hidden=!signed;document.getElementById('nav-teacher-a').hidden=!cloud.tpass;
   document.getElementById('signout').hidden=!signed;document.getElementById('tp-btn').hidden=signed;document.getElementById('sync').hidden=!signed;document.getElementById('nav-msg').hidden=!cloud.code;
   const T=!!cloud.tpass&&!cloud.code;document.getElementById('nav-home').innerHTML=T?'Teaching':'<span class="d-only">My </span>Dashboard';document.getElementById('nav-log').hidden=T;document.getElementById('nav-teacher').innerHTML=T?'Students<span class="d-only"> &amp; Batches</span>':'Teacher<span class="d-only"> Portal</span>';updateSyncBadge();updateMsgBadge()}
-function curRoute(){const h=(location.hash||'#home').slice(1);return h.startsWith('session-')?'session':(['syllabus','log','teacher','messages','mocks','templates'].includes(h)?h:h.startsWith('mock-')?'mocks':'home')}
+function curRoute(){const h=(location.hash||'#home').slice(1);return h.startsWith('session-')?'session':(['syllabus','log','teacher','messages','mocks','templates','help'].includes(h)?h:h.startsWith('mock-')?'mocks':'home')}
 let pendingRefresh=false;
 const testRunning=()=>!!app.querySelector('.lt-screen,.rt-screen,.sp-box.rec,textarea.write.timing:not([readonly])');
 function refreshIf(rs){if(!rs.includes(curRoute()))return;const a=document.activeElement;
@@ -1452,7 +1452,7 @@ let audioCtx=null;function beep(f=880){try{audioCtx=audioCtx||new (window.AudioC
 /* ---------- views ---------- */
 const app=document.getElementById('app');
 function view(soft){clearAll();const h=(location.hash||'#home').slice(1);
-  if(!cloud.code&&!cloud.tpass&&h!=='teacher'){document.querySelectorAll('[data-nav]').forEach(a=>a.removeAttribute('aria-current'));app.innerHTML=LoginView();bindLogin();if(!soft)window.scrollTo(0,0);return}
+  if(!cloud.code&&!cloud.tpass&&h!=='teacher'&&!/^help(-|$)/.test(h)){document.querySelectorAll('[data-nav]').forEach(a=>a.removeAttribute('aria-current'));app.innerHTML=LoginView();bindLogin();if(!soft)window.scrollTo(0,0);return}
   document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',false));
   let m;
   if(h==='syllabus'){mark('syllabus');app.innerHTML=Syllabus()}
@@ -1460,6 +1460,7 @@ function view(soft){clearAll();const h=(location.hash||'#home').slice(1);
   else if(h==='teacher'){mark('teacher');app.innerHTML=TeacherView();bindTeacher()}
   else if(h==='messages'){mark('messages');app.innerHTML=MessagesView();bindMessages()}
   else if(h==='templates'){mark('home');app.innerHTML=TemplatesView()}
+  else if(/^help(-|$)/.test(h)){mark('home');app.innerHTML=HelpView();const t=h!=='help'&&document.getElementById(h);if(t){t.scrollIntoView({block:'start'});return}}
   else if(h==='mocks'){mark('mocks');app.innerHTML=MocksView();app.querySelectorAll('[data-full]').forEach(b=>b.onclick=()=>{const id=b.dataset.full;store.set('mockfull:'+id,true);MOCK_ORDER.forEach(k=>store.set('mockst:'+id+':'+k,k==='L'||k==='R'?{reset:true}:0));location.hash='#mock-'+id+'-L'})}
   else if((m=h.match(/^mock-(\d+)-report$/))){mark('mocks');app.innerHTML=MockReport(m[1]);const pb=document.getElementById('rep-print');if(pb)pb.onclick=()=>window.print()}
   else if((m=h.match(/^mock-(\d+)-([LRWS])$/))){mark('mocks');renderMock(m[1],m[2])}
@@ -1713,6 +1714,33 @@ function TemplatesView(){return `<div class="stack">
   <p class="muted" style="font-size:13px">Tip: print the templates and keep them next to you while you practise in the Study Hub and the mock tests.</p>`
   :`<section class="panel"><p class="muted">Downloadable templates for the Speaking and Writing tasks are being added.</p></section>`}
   ${TestGuide()}</div>`}
+// How to use this website (students and teacher)
+function HelpView(){const ul=a=>`<ul class="gd-list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  const sec=(k,h,body)=>`<section class="panel stack gd" style="${skv(k)};gap:12px"><h2 class="gd-h"><span class="ic">${icon(k,20)}</span>${h}</h2>${body}</section>`;
+  const faq=[['The audio does not play, or I hear nothing.','Turn up the volume and press <b>🔊 Sound check</b> before you start. Use Chrome or Edge on a computer: they have the clearest voices. On a phone, turn off silent mode.'],
+    ['The audio stopped in the middle.','Keep the page open and the screen on until the set finishes: a phone pauses speech when the screen locks or you switch apps. If it stops, press <b>Try again</b> to restart the set.'],
+    ['The microphone does not record.','When the browser asks, click <b>Allow</b>. If you blocked it, click the lock icon next to the web address and allow the microphone. You can also record on your phone and use <b>Upload a phone recording</b>.'],
+    ['I cannot paste my writing.','Pasting is turned off on purpose, like the real test. Type your answer in the box.'],
+    ['A session shows 🔒.','Ms. Maria opens each session on its class date. It unlocks by itself.'],
+    ['I see an old version of the page.','Reload with <b>Ctrl + Shift + R</b> (Windows) or <b>Cmd + Shift + R</b> (Mac).'],
+    ['I lost my access code.','Message Ms. Maria. She can send it again. Your progress stays saved.']];
+  return `<div class="stack">
+  <section class="hero2 slim"><div class="stack" style="gap:10px"><div class="eyebrow">Help</div><h1>How to use this website</h1>
+   <p class="lead">Everything you need for the TOEIC Prep Course: your sessions, practice, Error Log and messages. Use Chrome or Edge, and headphones for Listening.</p>
+   <div class="row" style="gap:8px"><a class="btn sm" href="#help-students">For students</a><a class="btn sm" href="#help-teacher">For the teacher</a><a class="btn sm" href="#help-faq">Problems?</a></div></div></section>
+  <div id="help-students" class="stack">
+  ${sec('O','1 · Sign in and find your way',ul(['Type the <b>access code</b> Ms. Maria gave you (for example <span class="mono">TOE-AB12CD</span>) and click <b>Sign in</b>. No password is needed.','<b>Dashboard</b> shows your target scores, your next session and your progress in each skill.','<b>Syllabus</b> lists the 12 sessions. Open one to see its two tabs.','Your practice saves automatically to your class. Keep your code private: it is your key.']))}
+  ${sec('O','2 · Each session: Live class and Study Hub',ul(['<b>Live class</b> is what we do together in class: the plan, the slides and the class activities.','<b>Study Hub</b> is your homework: practice steps in order. Do them after class, before the next session.','Your progress ring shows how many steps you have finished. Your scores appear on each step.']))}
+  ${sec('L','3 · Listening practice',ul(['Put on <b>headphones</b> and press <b>🔊 Sound check</b>, then <b>Start</b>.','Like the real test, <b>each recording plays once</b> and the questions move on by themselves. Choose your answer during the pause.','<b>Part 1:</b> look at the photo before the four statements. <b>Part 2:</b> three choices, A–C, and nothing is printed. <b>Parts 3–4:</b> read the questions before the audio starts.','After the set, open each transcript and find the words that prove the answer.']))}
+  ${sec('R','4 · Reading practice',ul(['One timer runs for the whole set, like the 75-minute Reading test.','Use <b>Next</b> and <b>Back</b> to move between pages, and <b>All questions</b> to jump to any number. You can change answers until you finish.','Never leave a blank: a guess can be right, a blank never is.']))}
+  ${sec('S','5 · Speaking practice',ul(['Press <b>START</b> and allow the microphone. Preparation time runs first, then <b>recording starts by itself</b>, like the real test.','When time is up, listen to your answer, score yourself, and click <b>📤 Send to my teacher</b> so Ms. Maria can give feedback.','Keep your Session 1 recordings: you compare them with Session 12.']))}
+  ${sec('W','6 · Writing practice',ul(['Click <b>Start timer</b>, then type your answer. Pasting is turned off.','E-mails (Questions 6–7) have 10 minutes: do <b>every task</b> in the directions. The essay (Question 8) has 30 minutes and needs 300+ words.','Click <b>Submit</b> to get your score and feedback: what to fix, an improved version, and what to study next.']))}
+  ${sec('O','7 · Error Log, guide and messages',ul(['Every missed question goes to your <b>Error Log</b> with the right answer, why it is right, and a cause: Distractor, Vocabulary, Grammar, Timing or Inference. Change the cause if it does not fit, and read <b>How to fix</b>.','<b>Mock Tests</b> are full practice tests with real timers (being added).','The <b>Guide &amp; templates</b> page explains every part of the TOEIC and how it is scored.','<b>Messages</b> is where you write to Ms. Maria and answer her tasks. A red badge shows new messages.']))}
+  </div>
+  <div id="help-teacher">${sec('O','For the teacher',ul(['Open <b>Teacher portal</b> and sign in with your password (saved in Script Properties, never in the code).','<b>+ New batch</b>, then <b>+ Add student</b>: copy the access-code message or tick <b>Email the access code</b>.','<b>Session schedule</b> opens or locks sessions for each batch, or opens them on a date.','In a session, paste your Canva link in the <b>Slides</b> box so students can see the deck. Session 1 also has a PowerPoint to download.','Click a student to see their progress, scores, writing, recordings and Error Log, rate their work and send feedback. <b>Inbox</b> shows new messages.']))}</div>
+  <section class="panel stack" id="help-faq" style="gap:10px"><h2>Problems?</h2>${faq.map(([q,a])=>`<details class="selfbox"><summary>${q}</summary><p style="margin:8px 0 0">${a}</p></details>`).join('')}
+   <p class="muted" style="font-size:13px">Still stuck? Write to Ms. Maria on the <b>Messages</b> page.</p></section>
+  </div>`}
 // test guide: the official format (checked against the ETS examinee handbooks) and strategy, in our own words
 function TestGuide(){const sec=(k,h,body)=>`<section class="panel stack gd" style="${skv(k)};gap:12px"><h2 class="gd-h"><span class="ic">${icon(k,20)}</span>${h}</h2>${body}</section>`;
   const ul=a=>`<ul class="gd-list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
@@ -2849,6 +2877,5 @@ window.addEventListener('hashchange',()=>view());
 try{speechSynthesis.getVoices()}catch(e){}
 initCloud();
 </script>
-<script src="https://learnovateqa.github.io/the-english-academy/assets/dict-bubble.js" defer></script>
 </body>
 </html>
