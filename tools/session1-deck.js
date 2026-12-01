@@ -11,7 +11,7 @@ const IMG = path.join(__dirname, '..', 'decks', 'img');
 
 const THEME = {
   name: 'TOEIC Prep',
-  headFontFace: 'Cambria',
+  headFontFace: 'Calibri',
   bodyFontFace: 'Calibri',
   colors: {
     dk1: '1B2A4A', lt1: 'FFFFFF', dk2: '3E4C66', lt2: 'F3F5FA',
@@ -25,7 +25,7 @@ const THEME = {
   }
 };
 // hex copies for places that need hex
-const HX = { navy: '1B2A4A', ink: '3E4C66', mute: '6B7690', soft: 'F3F5FA', line: 'D8DDE8',
+const HX = { navy: '1B2A4A', ink: '3E4C66', mute: '6B7690', soft: 'FFFFFF', bg: 'F4F6FB', zeb: 'EEF1F8', line: 'E3E7F0',
   L: '2563EB', Lt: 'E3ECFD', R: '7C3AED', Rt: 'EEE7FD', S: '0F8A7E', St: 'DDF3F0', W: 'D9480F', Wt: 'FCE6DC',
   gold: 'F5B700', goldT: 'FFF4CC', ok: '2F9E44', okT: 'E2F4E5', bad: 'C92A2A', white: 'FFFFFF' };
 
@@ -41,29 +41,41 @@ const FOOT = 'TOEIC Prep Course · Elevate with Ms. Maria · Learnovate Qatar';
 // ---------- layouts ----------
 pres.defineSlideMaster({
   title: 'DARK', background: { color: HX.navy },
-  objects: [{ placeholder: { options: { name: 'title', type: 'title', x: 0.8, y: 2.2, w: 11.7, h: 1.6, fontSize: 44, bold: true, color: C.background1, valign: 'bottom', align: 'left' }, text: '' } },
-    { placeholder: { options: { name: 'body', type: 'body', x: 0.8, y: 3.95, w: 11.7, h: 1.4, fontSize: 20, color: C.background2, valign: 'top' }, text: '' } },
+  objects: [
+{ placeholder: { options: { name: 'title', type: 'title', x: 0.8, y: 2.3, w: 9.6, h: 1.6, fontSize: 44, bold: true, color: C.background1, valign: 'bottom', align: 'left' }, text: '' } },
+    { placeholder: { options: { name: 'body', type: 'body', x: 0.8, y: 4.05, w: 9.6, h: 1.6, fontSize: 20, color: 'C9D3E8', valign: 'top', align: 'left' }, text: '' } },
     { text: { text: FOOT, options: { x: 0.8, y: 6.75, w: 9, h: 0.4, fontSize: 11, color: 'AEB8CE' } } }]
 });
 pres.defineSlideMaster({
-  title: 'CONTENT', background: { color: HX.white },
+  title: 'CONTENT', background: { color: HX.bg },
   margin: [0.5, 0.6, 0.6, 0.6],
-  objects: [{ placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 0.35, w: 12.1, h: 0.85, fontSize: 34, bold: true, color: C.text1, valign: 'middle' }, text: '' } },
+  objects: [{ placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 0.52, w: 12.1, h: 0.8, fontSize: 32, bold: true, color: C.text1, valign: 'middle', align: 'left' }, text: '' } },
     { text: { text: FOOT, options: { x: 0.6, y: 6.95, w: 9, h: 0.35, fontSize: 10, color: HX.mute } } }],
   slideNumber: { x: 12.2, y: 6.95, w: 0.5, h: 0.35, fontSize: 10, color: HX.mute, align: 'right' }
 });
 
 // ---------- helpers ----------
 let sec = '';
+const SECCOL = { 'Welcome': 'F5B700', 'Map the tests': '2563EB', 'Scoring': '7C3AED', 'Every part': '0F8A7E', 'Error causes': 'D9480F', 'Targets and homework': 'F5B700' };
+const SECNO = { 'Map the tests': '01', 'Scoring': '02', 'Every part': '03', 'Error causes': '04', 'Targets and homework': '05' };
 const section = t => { sec = t; pres.addSection({ title: t }); };
 function content(title, notes) {
   const s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: sec });
+  const col = SECCOL[sec] || HX.navy;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.62, y: 0.3, w: 0.42, h: 0.14, rectRadius: 0.07, fill: { color: col }, line: { color: col, width: 0 } });
+  s.addText((SECNO[sec] ? 'BLOCK ' + SECNO[sec] + ' · ' : '') + sec.toUpperCase(), { isTextBox: true, x: 1.12, y: 0.2, w: 8, h: 0.34, fontSize: 11, bold: true, color: col === 'F5B700' ? 'B7860B' : col, charSpacing: 2, margin: 0, valign: 'middle' });
   s.addText(title, { placeholder: 'title' });
   if (notes) s.addNotes(notes);
   return s;
 }
+function blobs(s) {
+  const o = (x, y, d, c, t) => s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: c, transparency: t }, line: { color: c, width: 0 } });
+  o(9.6, -1.6, 5.4, HX.L, 75); o(11.3, 4.4, 3.4, HX.R, 65); o(10.6, 3.55, 0.7, HX.gold, 0); o(12.4, 2.6, 0.35, HX.S, 0);
+}
 function dark(title, sub, notes) {
   const s = pres.addSlide({ masterName: 'DARK', sectionTitle: sec });
+  blobs(s);
+  if (SECNO[sec] && /^Block/.test(title)) s.addText(SECNO[sec], { isTextBox: true, x: 0.75, y: 0.75, w: 3, h: 1.5, fontSize: 96, bold: true, color: SECCOL[sec], margin: 0 });
   s.addText(title, { placeholder: 'title' });
   if (sub) s.addText(sub, { placeholder: 'body' });
   if (notes) s.addNotes(notes);
@@ -71,7 +83,10 @@ function dark(title, sub, notes) {
 }
 const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, fontSize: 16, color: HX.navy, valign: 'top', margin: 0.08 }, o));
 function card(s, x, y, w, h, fill, o = {}) {
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: fill }, line: { color: o.line || fill, width: o.line ? 1.25 : 0 }, objectName: o.name });
+  const white = fill === HX.white;
+  const line = o.line && o.line !== HX.line ? o.line : null;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.14, fill: { color: fill }, line: { color: line || fill, width: line ? 1.5 : 0 }, objectName: o.name,
+    shadow: white || line ? { type: 'outer', blur: 10, offset: 2, angle: 90, color: '1B2A4A', opacity: 0.12 } : undefined });
 }
 // chip: small rounded label
 function chip(s, x, y, text, fill, color = HX.white, w = 1.6) {
@@ -98,7 +113,7 @@ function paras(items, o = {}) {
 }
 function table(s, rows, o) {
   const head = rows[0].map(h => ({ text: h, options: { bold: true, color: HX.white, fill: { color: o.headFill || HX.navy }, fontSize: o.fs || 15 } }));
-  const body = rows.slice(1).map((r, i) => r.map((c, j) => ({ text: String(c), options: { color: HX.navy, fontSize: o.fs || 15, bold: j === 0, fill: { color: i % 2 ? HX.white : (o.zebra || HX.soft) } } })));
+  const body = rows.slice(1).map((r, i) => r.map((c, j) => ({ text: String(c), options: { color: HX.navy, fontSize: o.fs || 15, bold: j === 0, fill: { color: i % 2 ? HX.white : (o.zebra || HX.zeb) } } })));
   s.addTable([head, ...body], { x: o.x, y: o.y, w: o.w, colW: o.colW, border: { type: 'solid', color: HX.line, pt: 0.75 }, valign: 'middle', margin: [0.06, 0.1, 0.06, 0.1], rowH: o.rowH || 0.5 });
 }
 function optionList(s, x, y, w, opts, o = {}) {
@@ -115,9 +130,18 @@ function optionList(s, x, y, w, opts, o = {}) {
 
 // =====================================================================
 section('Welcome');
-dark('Know the TOEIC Test and Take Your Diagnostic',
-  'Session 1 of 12 · TOEIC Prep Course\nElevate with Ms. Maria · Learnovate Qatar',
-  'WELCOME (0:00). Greet students as they arrive. Show the course website on the board and confirm everyone has their access code. Today has no homework pressure in class: we learn how the test works, try every part once together, and finish by setting targets.');
+{
+  const s = pres.addSlide({ masterName: 'DARK', sectionTitle: sec });
+  blobs(s);
+  s.addNotes('WELCOME (0:00). Greet students as they arrive. Show the course website on the board and confirm everyone has their access code. Today we learn how the test works, try every part once together, and finish by setting targets.');
+  chip(s, 0.8, 1.05, 'SESSION 01 OF 12', HX.gold, HX.navy, 2.2);
+  T(s, 'Know the TOEIC Test and Take Your Diagnostic', { x: 0.8, y: 1.7, w: 6.4, h: 2.6, fontSize: 44, bold: true, color: HX.white, valign: 'top', margin: 0 });
+  T(s, 'TOEIC Prep Course', { x: 0.8, y: 4.45, w: 6.4, h: 0.45, fontSize: 20, bold: true, color: 'C9D3E8', margin: 0 });
+  T(s, 'Elevate with Ms. Maria · Learnovate Qatar', { x: 0.8, y: 4.9, w: 6.4, h: 0.45, fontSize: 18, color: 'C9D3E8', margin: 0 });
+  ['Listening', 'Reading', 'Speaking', 'Writing'].forEach((t, i) => chip(s, 0.8 + i * 1.55, 5.65, t, [HX.L, HX.R, HX.S, HX.W][i], HX.white, 1.42));
+  card(s, 7.45, 1.35, 5.2, 3.6, HX.white);
+  s.addImage({ path: path.join(IMG, 'p_typing.png'), x: 7.6, y: 1.5, w: 4.9, h: 3.19, altText: 'Illustration: a woman typing on a laptop at an office desk.' });
+}
 
 {
   const s = content('Today’s two hours', 'AGENDA (0:02). Walk through the five blocks. Tell students the timing so they know the class has a clear plan. The Study Hub homework at the end is their diagnostic: it shows their starting point.');
@@ -133,7 +157,7 @@ dark('Know the TOEIC Test and Take Your Diagnostic',
     card(s, 0.6, y, 12.1, 0.9, HX.soft);
     dot(s, 0.8, y + 0.15, 0.6, b[3], String(i + 1), b[3] === HX.gold ? HX.navy : HX.white, 20);
     T(s, b[0], { x: 1.6, y, w: 1.9, h: 0.9, fontSize: 16, bold: true, color: HX.ink, valign: 'middle' });
-    T(s, b[1], { x: 3.5, y, w: 4.2, h: 0.9, fontSize: 20, bold: true, valign: 'middle', fontFace: 'Cambria' });
+    T(s, b[1], { x: 3.5, y, w: 4.2, h: 0.9, fontSize: 20, bold: true, valign: 'middle', fontFace: 'Calibri' });
     T(s, b[2], { x: 7.7, y, w: 4.9, h: 0.9, fontSize: 16, color: HX.ink, valign: 'middle' });
   });
 }
@@ -179,10 +203,10 @@ dark('Block 1 · Map the two tests', '0:00–0:20 on your plan · Listening & Re
   const s = content('Two tests, two separate score reports', 'TWO TESTS (0:10). Many students think TOEIC is one test. It is two separate tests with separate scores. Most employers in our region ask for Listening & Reading. Some also ask for Speaking & Writing. Ask: which one did your employer ask for?');
   const col = (x, fill, tint, head, rows) => {
     card(s, x, 1.45, 5.95, 5.25, tint);
-    T(s, head, { x: x + 0.3, y: 1.6, w: 5.4, h: 0.6, fontSize: 24, bold: true, color: fill, fontFace: 'Cambria' });
+    T(s, head, { x: x + 0.3, y: 1.6, w: 5.4, h: 0.6, fontSize: 24, bold: true, color: fill, fontFace: 'Calibri' });
     rows.forEach((r, i) => {
       const y = 2.35 + i * 1.05;
-      T(s, r[0], { x: x + 0.3, y, w: 2.4, h: 0.95, fontSize: 30, bold: true, color: HX.navy, valign: 'middle', fontFace: 'Cambria' });
+      T(s, r[0], { x: x + 0.3, y, w: 2.4, h: 0.95, fontSize: 30, bold: true, color: HX.navy, valign: 'middle', fontFace: 'Calibri' });
       T(s, r[1], { x: x + 2.7, y, w: 3.05, h: 0.95, fontSize: 16, color: HX.ink, valign: 'middle' });
     });
   };
@@ -212,7 +236,7 @@ dark('Block 1 · Map the two tests', '0:00–0:20 on your plan · Listening & Re
     ['7 · Multiple passages', 'Connect information across 2 or 3 related texts', '25']],
     { x: 0.6, y: 1.45, w: 7.6, colW: [2.6, 3.6, 1.4], rowH: 0.78, headFill: HX.R, zebra: HX.Rt, fs: 15 });
   card(s, 8.55, 1.45, 4.15, 5.15, HX.soft);
-  T(s, 'Suggested time plan', { x: 8.8, y: 1.6, w: 3.7, h: 0.5, fontSize: 20, bold: true, fontFace: 'Cambria' });
+  T(s, 'Suggested time plan', { x: 8.8, y: 1.6, w: 3.7, h: 0.5, fontSize: 20, bold: true, fontFace: 'Calibri' });
   [['Part 5', '≈ 10 min'], ['Part 6', '≈ 10 min'], ['Part 7', '≈ 50 min'], ['Check & guess', '≈ 5 min']].forEach((r, i) => {
     const y = 2.25 + i * 0.85;
     card(s, 8.8, y, 3.65, 0.7, HX.white);
@@ -242,7 +266,7 @@ dark('Block 1 · Map the two tests', '0:00–0:20 on your plan · Listening & Re
   rows.forEach((r, i) => {
     const y = 1.45 + i * 1.6;
     card(s, 0.6, y, 12.1, 1.4, i % 2 ? HX.white : HX.Wt, { line: i % 2 ? HX.line : undefined });
-    T(s, 'Q' + r[0], { x: 0.85, y, w: 1.3, h: 1.4, fontSize: 30, bold: true, color: HX.W, valign: 'middle', fontFace: 'Cambria' });
+    T(s, 'Q' + r[0], { x: 0.85, y, w: 1.3, h: 1.4, fontSize: 30, bold: true, color: HX.W, valign: 'middle', fontFace: 'Calibri' });
     T(s, [{ text: r[1], options: { bold: true, fontSize: 21, breakLine: true } }, { text: r[2], options: { fontSize: 16, color: HX.ink } }], { x: 2.2, y, w: 6.4, h: 1.4, valign: 'middle' });
     T(s, r[3], { x: 8.6, y, w: 2.3, h: 1.4, fontSize: 18, bold: true, valign: 'middle' });
     chip(s, 10.95, y + 0.5, 'rated ' + r[4], HX.W, HX.white, 1.55);
@@ -258,7 +282,7 @@ dark('Block 2 · How TOEIC is scored', '0:20–0:40 on your plan', 'SECTION DIVI
   const s = content('The score ranges', 'SCORE RANGES (0:21). There is no pass or fail on TOEIC. The organisation that asks for the score sets the required level. Speaking and Writing scores go up in steps of 10.');
   const stat = (x, w, big, label, fill, tint) => {
     card(s, x, 1.5, w, 2.5, tint);
-    T(s, big, { x, y: 1.65, w, h: 1.2, fontSize: 54, bold: true, color: fill, align: 'center', valign: 'middle', fontFace: 'Cambria' });
+    T(s, big, { x, y: 1.65, w, h: 1.2, fontSize: 54, bold: true, color: fill, align: 'center', valign: 'middle', fontFace: 'Calibri' });
     T(s, label, { x: x + 0.2, y: 2.9, w: w - 0.4, h: 0.9, fontSize: 18, align: 'center', color: HX.navy });
   };
   stat(0.6, 3.9, '5–495', 'Listening', HX.L, HX.Lt);
@@ -267,10 +291,10 @@ dark('Block 2 · How TOEIC is scored', '0:20–0:40 on your plan', 'SECTION DIVI
   stat2();
   function stat2() {
     card(s, 0.6, 4.25, 5.95, 2.45, HX.St);
-    T(s, '0–200', { x: 0.6, y: 4.4, w: 5.95, h: 1.15, fontSize: 50, bold: true, color: HX.S, align: 'center', valign: 'middle', fontFace: 'Cambria' });
+    T(s, '0–200', { x: 0.6, y: 4.4, w: 5.95, h: 1.15, fontSize: 50, bold: true, color: HX.S, align: 'center', valign: 'middle', fontFace: 'Calibri' });
     T(s, 'Speaking · steps of 10', { x: 0.6, y: 5.6, w: 5.95, h: 0.7, fontSize: 18, align: 'center' });
     card(s, 6.75, 4.25, 5.95, 2.45, HX.Wt);
-    T(s, '0–200', { x: 6.75, y: 4.4, w: 5.95, h: 1.15, fontSize: 50, bold: true, color: HX.W, align: 'center', valign: 'middle', fontFace: 'Cambria' });
+    T(s, '0–200', { x: 6.75, y: 4.4, w: 5.95, h: 1.15, fontSize: 50, bold: true, color: HX.W, align: 'center', valign: 'middle', fontFace: 'Calibri' });
     T(s, 'Writing · steps of 10', { x: 6.75, y: 5.6, w: 5.95, h: 0.7, fontSize: 18, align: 'center' });
   }
 }
@@ -284,7 +308,7 @@ dark('Block 2 · How TOEIC is scored', '0:20–0:40 on your plan', 'SECTION DIVI
     const x = 0.6 + i * 4.1;
     card(s, x, 1.5, 3.9, 4.0, HX.soft);
     dot(s, x + 0.3, 1.75, 0.8, st[3], st[0], st[3] === HX.gold ? HX.navy : HX.white, 26);
-    T(s, st[1], { x: x + 0.3, y: 2.75, w: 3.3, h: 1.0, fontSize: 21, bold: true, fontFace: 'Cambria' });
+    T(s, st[1], { x: x + 0.3, y: 2.75, w: 3.3, h: 1.0, fontSize: 21, bold: true, fontFace: 'Calibri' });
     T(s, st[2], { x: x + 0.3, y: 3.75, w: 3.3, h: 1.65, fontSize: 16, color: HX.ink });
     if (i < 2) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + 3.88, y: 3.3, w: 0.24, h: 0.4, fill: { color: HX.line }, line: { color: HX.line, width: 0 } });
   });
@@ -358,11 +382,11 @@ dark('Block 3 · Try every part once', '0:40–1:10 on your plan · Listening Pa
   const s = content('Part 2 · Question-Response', 'PART 2 (0:46). Read ONCE with natural intonation:\nQuestion: “Where should I leave these invoices?”\n(A) Yes, I paid them yesterday.\n(B) Just put them on my desk.\n(C) At the end of the month.\nNothing is printed in the real test: students see only this screen. Ask them to write A, B or C.');
   card(s, 0.6, 1.45, 7.3, 5.25, HX.Lt);
   T(s, 'What you see in the test:', { x: 0.9, y: 1.6, w: 6.8, h: 0.5, fontSize: 18, color: HX.ink });
-  T(s, 'Mark your answer.', { x: 0.9, y: 2.3, w: 6.8, h: 0.8, fontSize: 30, bold: true, fontFace: 'Cambria' });
+  T(s, 'Mark your answer.', { x: 0.9, y: 2.3, w: 6.8, h: 0.8, fontSize: 30, bold: true, fontFace: 'Calibri' });
   ['A', 'B', 'C'].forEach((l, i) => dot(s, 1.2 + i * 1.6, 3.5, 1.0, HX.white, l, HX.navy, 28));
   T(s, 'No question and no answers are printed. You hear a question and three responses, once.', { x: 0.9, y: 5.0, w: 6.8, h: 1.2, fontSize: 18 });
   card(s, 8.2, 1.45, 4.5, 5.25, HX.soft);
-  T(s, 'Listen for the first words', { x: 8.45, y: 1.6, w: 4.0, h: 0.6, fontSize: 20, bold: true, fontFace: 'Cambria' });
+  T(s, 'Listen for the first words', { x: 8.45, y: 1.6, w: 4.0, h: 0.6, fontSize: 20, bold: true, fontFace: 'Calibri' });
   T(s, paras([['Where → ', 'a place'], ['When → ', 'a time'], ['Who → ', 'a person'], ['Why → ', 'a reason'], ['Yes/No question → ', 'yes, no, or a natural reply']], { gap: 10 }), { x: 8.45, y: 2.3, w: 4.0, h: 4.2, fontSize: 18 });
 }
 
@@ -521,7 +545,7 @@ dark('Block 4 · Why do we get answers wrong?', '1:10–1:40 on your plan · fiv
     const y = 1.4 + i * 1.07;
     card(s, 0.6, y, 12.1, 0.95, HX.soft);
     dot(s, 0.8, y + 0.15, 0.65, c[3], c[0], HX.white, 22);
-    T(s, c[1], { x: 1.65, y, w: 2.4, h: 0.95, fontSize: 21, bold: true, valign: 'middle', fontFace: 'Cambria' });
+    T(s, c[1], { x: 1.65, y, w: 2.4, h: 0.95, fontSize: 21, bold: true, valign: 'middle', fontFace: 'Calibri' });
     T(s, c[2], { x: 4.05, y, w: 8.5, h: 0.95, fontSize: 17, color: HX.ink, valign: 'middle' });
   });
 }
@@ -564,7 +588,7 @@ dark('Block 4 · Why do we get answers wrong?', '1:10–1:40 on your plan · fiv
     const x = 0.6 + i * 3.07;
     card(s, x, 1.6, 2.9, 4.2, i % 2 ? HX.Wt : HX.soft);
     dot(s, x + 0.25, 1.85, 0.75, HX.W, st[0], HX.white, 24);
-    T(s, st[1], { x: x + 0.25, y: 2.8, w: 2.45, h: 1.0, fontSize: 20, bold: true, fontFace: 'Cambria' });
+    T(s, st[1], { x: x + 0.25, y: 2.8, w: 2.45, h: 1.0, fontSize: 20, bold: true, fontFace: 'Calibri' });
     T(s, st[2], { x: x + 0.25, y: 3.85, w: 2.45, h: 1.8, fontSize: 16, color: HX.ink });
   });
   T(s, 'After every set: 2 minutes in your Error Log.', { x: 0.6, y: 6.05, w: 12.1, h: 0.6, fontSize: 20, bold: true, color: HX.W });
@@ -582,11 +606,11 @@ dark('Block 5 · Set your targets', '1:40–2:00 on your plan', 'SECTION DIVIDER
     const y = 1.45 + i * 1.65;
     card(s, 0.6, y, 7.3, 1.5, HX.soft);
     dot(s, 0.85, y + 0.38, 0.75, HX.gold, x0[0], HX.navy, 24);
-    T(s, x0[1], { x: 1.85, y: y + 0.12, w: 5.9, h: 0.55, fontSize: 20, bold: true, fontFace: 'Cambria' });
+    T(s, x0[1], { x: 1.85, y: y + 0.12, w: 5.9, h: 0.55, fontSize: 20, bold: true, fontFace: 'Calibri' });
     T(s, x0[2], { x: 1.85, y: y + 0.65, w: 5.9, h: 0.8, fontSize: 16, color: HX.ink });
   });
   card(s, 8.2, 1.45, 4.5, 4.8, HX.goldT);
-  T(s, 'My targets', { x: 8.45, y: 1.6, w: 4.0, h: 0.6, fontSize: 22, bold: true, fontFace: 'Cambria' });
+  T(s, 'My targets', { x: 8.45, y: 1.6, w: 4.0, h: 0.6, fontSize: 22, bold: true, fontFace: 'Calibri' });
   [['Listening', '____ / 495'], ['Reading', '____ / 495'], ['Speaking', '____ / 200'], ['Writing', '____ / 200'], ['Needed by', '__________']].forEach((r, i) => {
     T(s, r[0], { x: 8.45, y: 2.35 + i * 0.75, w: 1.8, h: 0.6, fontSize: 17, bold: true, valign: 'middle' });
     T(s, r[1], { x: 10.2, y: 2.35 + i * 0.75, w: 2.3, h: 0.6, fontSize: 17, valign: 'middle', align: 'right' });
