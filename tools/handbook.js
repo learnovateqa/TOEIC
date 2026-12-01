@@ -45,7 +45,7 @@ function html(S) {
   th{background:#14213D;color:#fff;text-align:left;padding:2mm 2.4mm;font-weight:600}td{padding:1.8mm 2.4mm;border-bottom:1px solid #E3E7F0;vertical-align:top}
   tbody tr:nth-child(odd) td{background:#F4F6FB}
   table.L th{background:#2563EB}table.R th{background:#7C3AED}table.S th{background:#0F8A7E}table.W th{background:#D9480F}
-  .box{border-left:0;background:#F4F6FB;border-radius:3mm;padding:3mm 4mm;margin:2mm 0 4mm;page-break-inside:avoid;box-shadow:inset 1.2mm 0 0 var(--c)}.box b{display:block;margin-bottom:1mm;color:var(--c)}
+  .box{border-left:0;background:#F4F6FB;border-radius:3mm;padding:3mm 4mm;margin:2mm 0 4mm;page-break-inside:avoid;box-shadow:inset 1.2mm 0 0 var(--c)}.box>b{display:block;margin-bottom:1mm;color:var(--c)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.muted{color:#6B7690}.small{font-size:8.6pt}
   .cover{height:262mm;display:flex;flex-direction:column;justify-content:space-between;background:#14213D;color:#fff;border-radius:5mm;padding:16mm 14mm;position:relative;overflow:hidden}
   .cover .dot{position:absolute;border-radius:50%}.cover .eyebrow{color:#F5B700}
@@ -54,7 +54,7 @@ function html(S) {
   .sess{page-break-inside:avoid;border:1px solid #E3E7F0;border-radius:3mm;padding:3.5mm 4mm;margin:0 0 4mm;border-top:1.4mm solid var(--c)}
   .sess h3{margin:0 0 1.5mm}.sess .tag{font-size:8pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
   .sess table{font-size:8.9pt;margin:1.5mm 0 2mm}.sess td:first-child{white-space:nowrap;width:24mm;font-weight:600}
-  .check li{list-style:none;margin-left:-5mm}.check li::before{content:"☐  ";font-size:11pt}
+  .check{padding:0;margin:0}.check li{list-style:none;display:flex;align-items:flex-start;gap:2.5mm;margin:0 0 2mm}.check li::before{content:"";flex:none;width:3.6mm;height:3.6mm;border:1.4px solid #14213D;border-radius:.8mm;margin-top:.7mm}
   .foot{font-size:8pt;color:#6B7690;border-top:1px solid #E3E7F0;padding-top:2mm;margin-top:6mm}
   </style></head><body>
 
@@ -123,6 +123,7 @@ function html(S) {
       ['6–7', 'Respond to a written request (an e-mail), doing every task asked', '10 minutes each', '0–4'],
       ['8', 'Write an opinion essay with reasons and examples', '30 minutes · 300+ words', '0–5']], 'W')}
     <p>Answers are typed on a <b>QWERTY keyboard</b>. Practise typing in English before the test. Note-taking is allowed on scratch paper the test center gives you; you may not bring your own paper.</p>
+    ${box('How we practise Speaking and Writing in this course', '<p>The course website copies the timing of the real test, but it is not the official ETS test screen. <b>Speaking:</b> preparation time runs, then your browser records your answer automatically (allow the microphone); you listen back, score yourself and can send the recording to Ms. Maria. <b>Writing:</b> you type in a timed box (pasting is turned off) and can get AI feedback on the same 0–4 and 0–5 scales. In class we practise each task type out loud and on paper first.</p>', 'S')}
   </section>
 
   <section class="sec"><div class="eyebrow">Section 4</div><h2>How scores work</h2>
@@ -137,18 +138,24 @@ function html(S) {
 
   <section class="sec"><div class="eyebrow">Section 5</div><h2>Test day: rules and checklist</h2>
     <h3>Identification (ID)</h3>
-    ${ul(['Bring <b>valid, original</b> ID with your <b>photo and signature</b>, such as a passport or national ID card. Expired documents and copies are not accepted.', 'Register with <b>exactly the same name</b> as on your ID (full first name and surname, no nickname). Only small spelling mistakes can be corrected at check-in.', 'Without acceptable ID you will not be allowed to test, and you lose the test fee.', 'ID checks may include a photo, thumbprint, video or signature check.', 'Rules differ if you test outside your country of citizenship: check the official handbook and your EPN member.'])}
+    ${ul(['Bring <b>valid, original</b> ID with your <b>photo and signature</b>, such as a passport or national ID card. Expired documents and copies are not accepted.', 'Register with <b>exactly the same name</b> as on your ID (full first name and surname, no nickname). Only small spelling mistakes can be corrected at check-in.', 'Without acceptable ID you will not be allowed to test, and you lose the test fee.', 'ID checks may include a photo, thumbprint, video or signature check.', '<b>Not accepted:</b> expired ID, photocopies, ID shown on a phone, employee ID cards, international driver’s licences, temporary documents and birth certificates.'])}
+    <h3>Testing outside your country of citizenship</h3>
+    ${ul(['You must show your <b>passport</b> as your main ID. If you do not, your scores may not be reported.', 'If your passport is not written in English letters, also bring a second valid ID with a recent photo that <b>is in English</b>.', 'If your passport has no signature, sign it before the test or bring a second valid ID with your signature.', 'Exception: citizens of GCC, European Union, Schengen and Mercosur countries testing in another country of the same group may use their national identity card instead, if it shows name, recent photo, date of birth and signature (see below).'])}
+    ${box('Testing in Qatar: which ID do I bring?', `<p><b>Qatari citizens:</b> you are testing in your own country, so one valid primary ID with your photo and signature is enough, such as your Qatari national ID card or passport. If your ID has no signature, bring a second ID as well.</p>
+      <p><b>Citizens of other GCC countries</b> (Saudi Arabia, UAE, Kuwait, Bahrain, Oman): you may use your own valid <b>national ID card</b> if it shows your name, a recent photo, your date of birth and your signature. If it is missing any of these, bring your passport too.</p>
+      <p><b>All other nationalities</b> (for example, residents from India, the Philippines, Egypt, Jordan or the UK): you are testing outside your country of citizenship, so you <b>must bring your passport</b>. Your Qatar residence ID (QID) does <b>not</b> replace it. If your passport is not in English letters or has no signature, also bring a second valid government ID in English with your photo, such as your QID.</p>
+      <p class="small">Check your passport’s expiry date well before test day, and contact the local ETS Preferred Network (EPN) member before you register if you are not sure.</p>`, 'T')}
     <h3>In the test center</h3>
     ${ul(['Personal items (phone, bag, notes, study books) are stored away; you cannot use them during the test or any break.', 'Not allowed: pens, mechanical pencils, any watch (analog, digital or smart), phones, calculators, dictionaries, translators, highlighters, rulers, your own paper, and any recording or electronic device.', 'Listening &amp; Reading (paper): use only the <b>No. 2 pencils</b> allowed by the center; pens and mechanical pencils are not permitted.', 'You will not be admitted after the test materials have been handed out, so <b>arrive early</b>.', 'There is <b>no scheduled break</b>. If you must leave the room, you need the supervisor’s permission, and the lost time is not given back.', 'At the end, stay in your seat until all materials are collected.', 'Dress in layers so you are comfortable in any room temperature.'])}
     ${box('Never do this', '<p>Copying, talking during the test, taking notes out of the room, or using a phone or device leads to cancelled scores. Report suspicious behaviour to your EPN member.</p>', 'W')}
     <h3>My test-day checklist</h3>
-    <div class="grid2"><ul class="check"><li>Test date, time and address confirmed</li><li>Original ID (photo + signature), not expired</li><li>Name on ID matches registration</li><li>Route planned; arrive early</li><li>Phone and watch left at home or stored</li></ul>
+    <div class="grid2"><ul class="check"><li>Test date, time and address confirmed</li><li>Original ID (photo + signature), not expired: passport if testing outside my country</li><li>Name on ID matches registration</li><li>Route planned; arrive early</li><li>Phone and watch left at home or stored</li></ul>
     <ul class="check"><li>Good sleep and a light meal</li><li>Layers of clothing</li><li>Reading time plan in my head (10 / 10 / 50 / 5)</li><li>“No blanks” rule: guess every question</li><li>For Speaking: speak clearly until the time ends</li></ul></div>
   </section>
 
   <section class="sec"><div class="eyebrow">Section 6</div><h2>Our 12-session course syllabus</h2>
-    <p>Each session is a 2-hour live class with Ms. Maria, then practice in your <b>Study Hub</b> on the course website before the next session. Every miss goes to your Error Log with a cause: Distractor, Vocabulary, Grammar, Timing or Inference.</p>
-    ${S.map(s => `<div class="sess" style="--c:${COL[s.k] || COL.O}"><span class="tag">Session ${s.n} · ${SKN[s.k] || ''}</span><h3>${esc(s.title)}</h3><p class="small">${esc(s.obj)}</p>
+    <p>Each session is a 2-hour live class with Ms. Maria, then practice in your <b>Study Hub</b> on the course website before the next session. Every miss goes to your Error Log with a cause: Distractor, Vocabulary, Grammar, Timing or Inference. Class times are a guide; some blocks are longer when there is more to practise (for example, Session 1 tries all four skills).</p>
+    ${S.map(s => `<div class="sess" style="--c:${COL[s.k] || COL.O}"><span class="tag">Session ${s.n} · ${s.n === 8 ? 'Listening &amp; Reading vocabulary' : (SKN[s.k] || '')}</span><h3>${esc(s.title)}</h3><p class="small">${esc(s.obj)}</p>
       <table><thead><tr><th>Time</th><th>In class</th></tr></thead><tbody>${s.live.map(l => `<tr><td>${esc(l[0])}–${esc(l[1])}</td><td><b>${esc(l[2])}.</b> ${esc(l[3])}</td></tr>`).join('')}</tbody></table>
       <p class="small" style="margin:0"><b>Study Hub:</b> ${s.tasks.map(t => esc(t[0])).join(' · ')}</p></div>`).join('')}
   </section>
@@ -156,7 +163,7 @@ function html(S) {
   <section class="sec"><div class="eyebrow">Section 7</div><h2>How the course prepares you</h2>
     ${table(['Test section', 'Parts / questions', 'Course sessions'], [
       ['Listening', 'Parts 1–2', 'Session 2'], ['Listening', 'Parts 3–4', 'Session 3'],
-      ['Reading', 'Part 5', 'Session 4'], ['Reading', 'Part 6', 'Session 5'], ['Reading', 'Part 7 (single and multiple passages)', 'Sessions 6–7'], ['Reading & Listening', 'Business vocabulary', 'Session 8 + the Word Bank'],
+      ['Reading', 'Part 5', 'Session 4'], ['Reading', 'Part 6', 'Session 5'], ['Reading', 'Part 7 (single and multiple passages)', 'Sessions 6–7'], ['Listening &amp; Reading', 'Business vocabulary (used in every part)', 'Session 8 + the Word Bank'],
       ['Speaking', 'Questions 1–7', 'Session 9'], ['Speaking', 'Questions 8–11', 'Session 10'], ['Writing', 'Questions 1–8', 'Session 11'],
       ['All', 'Strategy, timing and your final plan', 'Session 12 + mock tests']])}
     <h3>Your weekly routine</h3>
