@@ -11,6 +11,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DECK = os.path.join(ROOT, 'decks', 'TOEIC-Session-1.pptx')
 OUT = os.path.join(ROOT, 'downloads', 'TOEIC-Session-1-Teacher-Guide.pdf')
 TMP = os.path.join(ROOT, 'downloads', '_tg.html')
+OUT_IPAD = os.path.join(ROOT, 'downloads', 'TOEIC-Session-1-Teacher-Guide-iPad.pdf')
+# iPad edition: pages shaped like an iPad held sideways (landscape 4:3), larger type
+IPAD_CSS = '''
+@page{size:240mm 180mm;margin:11mm 14mm 13mm}
+body{font-size:13pt;line-height:1.5}h1{font-size:26pt}h2{font-size:19pt}h3{font-size:14pt}h4{font-size:13.5pt}
+table{font-size:12pt}.card table{font-size:11.5pt}th,td{padding:2.2mm 2.6mm}
+.grid2{grid-template-columns:1fr 1fr 1fr}.jump a{width:11mm;height:11mm}
+.cov{display:grid;grid-template-columns:1.15fr 1fr;gap:7mm;align-items:start}.cov .hero{margin:0}.toc{margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:8mm;align-items:start}.two h2{margin-top:0}
+.flow{column-count:2;column-gap:9mm}.jump{gap:1.6mm}.jump a{width:8.5mm!important;height:8.5mm!important;font-size:9pt}.cov .hero h1{font-size:22pt}.toc a{padding:2.6mm 4mm}.two table,.two .check{font-size:11pt}.two td,.two th{padding:1.5mm 2mm}.two .check li{margin-bottom:1.2mm}.grid2 .card{font-size:11.5pt}.grid2 .card table{font-size:10.5pt}.flow .sl,.flow .kb{break-inside:avoid}.sl{padding:3mm 0}.card{padding:4mm 5mm}
+.sl{gap:4mm;padding:4mm 0}.sl-n{width:11mm;height:11mm;font-size:12pt}
+mark{font-size:13.5pt;padding:.3mm 1.4mm}.kb td.q{width:22mm}.kb td.a{width:28mm;font-size:13pt}
+.check li{padding-left:8mm}.check li::before{width:4.6mm;height:4.6mm;top:.3em}.faq{padding:3.5mm 4.5mm}
+'''
 E = html.escape
 
 EYEBROW = re.compile(r'^(BLOCK \d+ · |WELCOME$|SESSION \d+ OF)')
@@ -62,8 +76,8 @@ FAQ = [
  ('Where do I register?', 'Through the ETS Preferred Network (EPN) office for Qatar: ets.org/epn_directory.html or etsglobal.org with the country set to Qatar.'),
 ]
 
-def build(S):
-    sec = lambda n, h, body: f'<section class="sec"><div class="eyebrow">Part {n}</div><h2>{h}</h2>{body}</section>'
+def build(S, ipad=False):
+    sec = lambda n, h, body: f'<section class="sec" id="p{n}"><div class="eyebrow">Part {n}</div><h2>{h}</h2>{body}</section>'
     quick = '''<div class="grid2">
     <div class="card"><h3>The two tests</h3><table><tr><th></th><th>L&amp;R</th><th>S&amp;W</th></tr>
       <tr><td>Questions</td><td>200</td><td>11 + 8</td></tr><tr><td>Time</td><td>≈45 + 75 min</td><td>≈20 + 60 min</td></tr>
@@ -82,8 +96,10 @@ def build(S):
     <tr><td>1:22–1:45</td><td>Five error causes + Error Log demo</td><td>40–44</td><td>Error Log (test student)</td></tr>
     <tr><td>1:45–2:00</td><td>Targets, homework, exit ticket</td><td>45–49</td><td>Score Goal Planner · Study Hub</td></tr></table>'''
     check = '''<ul class="check"><li>Laptop on Chrome or Edge; speakers tested (Study Hub → Listening Check → 🔊 Sound check)</li><li>Deck open in PowerPoint with <b>Presenter View</b> (notes on your screen)</li><li>Site open in a second tab: Session 1 → Live tab, signed in as teacher</li><li>A test student code ready for the Error Log demo</li><li>Students have their access codes (Teacher portal → Copy message)</li><li>Session 1 is set to <b>Open</b> in the batch schedule</li><li>Board markers: write WHO · ACTION · OBJECTS · PLACE before Part 1</li><li>Handbook link ready to share: Syllabus page → Examinee Handbook</li></ul>'''
-    slides_html = ''.join(f'<div class="sl"><div class="sl-n">{s["n"]}</div><div><h4>{E(s["title"])}</h4><p>{fmt_notes(s["notes"]) or "<span class=muted>Show the slide.</span>"}</p></div></div>' for s in S)
+    slides_html = ''.join(f'<div class="sl" id="s{s["n"]}"><div class="sl-n">{s["n"]}</div><div><h4>{E(s["title"])}</h4><p>{fmt_notes(s["notes"]) or "<span class=muted>Show the slide.</span>"}</p></div></div>' for s in S)
     key = ''.join(f'<div class="kb"><h4>{E(h)}</h4><table>{"".join(f"<tr><td class=q>{E(q)}</td><td class=a>{E(a)}</td><td>{E(w)}</td></tr>" for q,a,w in rows)}</table></div>' for h, rows in KEY)
+    toc = ('<div><div class="toc"><a href="#before">Before class &amp; plan</a><a href="#p1">1 · Quick study</a><a href="#p2">2 · Slide by slide</a><a href="#p3">3 · Answer key</a><a href="#p4">4 · Student questions</a></div>'
+           '<p class="muted">Jump to a slide:</p><div class="jump">' + ''.join(f'<a href="#s{x["n"]}">{x["n"]}</a>' for x in S) + '</div></div>') if ipad else ''
     faq = ''.join(f'<div class="faq"><b>{E(q)}</b><p>{E(a)}</p></div>' for q, a in FAQ)
     return f'''<!doctype html><html><head><meta charset="utf-8"><title>Session 1 Teacher Guide</title><style>
     @page{{size:A4;margin:14mm 14mm 16mm}}*{{box-sizing:border-box}}body{{font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;color:#1B2A4A;font-size:9.8pt;line-height:1.45;margin:0}}
@@ -97,23 +113,43 @@ def build(S):
     .when{{color:#0F8A7E;margin-right:1.5mm}}mark{{background:#E2F4E5;color:#1B5E20;font-weight:700;padding:0 .8mm;border-radius:1mm}}.muted{{color:#6B7690}}
     .kb{{page-break-inside:avoid;margin-bottom:2mm}}.kb td.q{{width:16mm;font-weight:700}}.kb td.a{{width:20mm;font-weight:800;color:#2F9E44}}
     .faq{{background:#F4F6FB;border-radius:3mm;padding:2.5mm 3.5mm;margin:0 0 2.5mm;page-break-inside:avoid}}.faq p{{margin:1mm 0 0}}
-    .check{{padding:0}}.check li{{list-style:none;display:flex;gap:2.5mm;margin:0 0 2mm}}.check li::before{{content:"";flex:none;width:3.6mm;height:3.6mm;border:1.4px solid #14213D;border-radius:.8mm;margin-top:.5mm}}
+    .check{{padding:0}}.check li{{list-style:none;display:block;position:relative;padding-left:6.5mm;margin:0 0 2mm}}.check li::before{{content:"";position:absolute;left:0;top:.35em;width:3.6mm;height:3.6mm;border:1.4px solid #14213D;border-radius:.8mm}}
+    .toc{{display:grid;gap:2.5mm;margin:4mm 0}}.toc a,.jump a{{text-decoration:none;color:#1B2A4A}}
+    .toc a{{display:block;background:#F4F6FB;border-radius:3mm;padding:3.5mm 4mm;font-weight:700;font-size:12pt}}
+    .jump{{display:flex;flex-wrap:wrap;gap:2mm;margin-bottom:4mm}}.jump a{{width:10mm;height:10mm;border-radius:50%;background:#14213D;color:#fff;display:grid;place-items:center;font-weight:700;font-size:9.5pt}}
+    .brk{{page-break-before:always}}
+    {IPAD_CSS if ipad else ''}
     </style></head><body>
-    <div class="hero"><div class="eyebrow">Teacher guide · Session 1 of 12</div><h1>Know the TOEIC Test and Take Your Diagnostic</h1><p>Quick study, timing, what to say on every slide, and all the answers. TOEIC Prep Course · Elevate with Ms. Maria · Learnovate Qatar.</p></div>
-    <h2>Before class (10 minutes)</h2>{check}
-    <h2>Run of show · 2 hours</h2>{plan}
+    <div class="cov"><div class="hero"><div class="eyebrow">Teacher guide · Session 1 of 12</div><h1>Know the TOEIC Test and Take Your Diagnostic</h1><p>Quick study, timing, what to say on every slide, and all the answers. TOEIC Prep Course · Elevate with Ms. Maria · Learnovate Qatar.</p></div>{toc}</div>
+    <div class="two{' brk' if ipad else ''}"><div><h2 id="before">Before class (10 minutes)</h2>{check}</div>
+    <div><h2>Run of show · 2 hours</h2>{plan}</div></div>
     {sec(1, 'Quick study: the facts you will teach', quick)}
-    {sec(2, 'Slide by slide: what to say and do', '<p class="muted">Times in green match the plan. Answers are highlighted. This text is also in the PowerPoint speaker notes.</p>' + slides_html)}
-    {sec(3, 'Answer key with reasons', key)}
+    {sec(2, 'Slide by slide: what to say and do', '<p class="muted">Times in green match the plan. Answers are highlighted. This text is also in the PowerPoint speaker notes.</p>' + '<div class="flow">' + slides_html + '</div>')}
+    {sec(3, 'Answer key with reasons', '<div class="flow">' + key + '</div>')}
     {sec(4, 'Questions students often ask', faq + '<div class="box"><b>After class</b><ol><li>Send the access-code message to anyone who missed it.</li><li>Remind students to finish all six Study Hub tasks before Session 2.</li><li>Check the Teacher portal for Speaking recordings and the e-mails.</li></ol></div><p class="muted" style="font-size:8pt">Independent course material; not affiliated with or endorsed by ETS. TOEIC is a registered trademark of ETS. All practice items are original.</p>')}
     </body></html>'''
+
+def pdf(S, ipad):
+    open(TMP, 'w').write(build(S, ipad))
+    out = OUT_IPAD if ipad else OUT
+    size = "width:'240mm',height:'180mm'" if ipad else "format:'A4'"
+    mg = "{top:'11mm',bottom:'13mm',left:'14mm',right:'14mm'}" if ipad else "{top:'14mm',bottom:'16mm',left:'14mm',right:'14mm'}"
+    js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://{TMP}');
+      await p.pdf({{path:{json.dumps(out)},{size},printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,headerTemplate:'<span></span>',
+      footerTemplate:'<div style="width:100%;font-size:8pt;color:#6B7690;padding:0 12mm;display:flex;justify-content:space-between"><span>Session 1 Teacher Guide · TOEIC Prep Course</span><span><span class=pageNumber></span> / <span class=totalPages></span></span></div>',
+      margin:{mg}}});await b.close()}})()"""
+    subprocess.run(['node', '-e', js], check=True)
+    os.remove(TMP)
+    print('Wrote', out)
 
 if __name__ == '__main__':
     S = slides()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    pdf(S, False); pdf(S, True)
+    sys.exit(0)
     open(TMP, 'w').write(build(S))
     js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://{TMP}');
-      await p.pdf({{path:{json.dumps(OUT)},format:'A4',printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',
+      await p.pdf({{path:{json.dumps(OUT)},format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,headerTemplate:'<span></span>',
       footerTemplate:'<div style="width:100%;font-size:7.5pt;color:#6B7690;padding:0 14mm;display:flex;justify-content:space-between"><span>Session 1 Teacher Guide · TOEIC Prep Course</span><span><span class=pageNumber></span> / <span class=totalPages></span></span></div>',
       margin:{{top:'14mm',bottom:'16mm',left:'14mm',right:'14mm'}}}});await b.close()}})()"""
     subprocess.run(['node', '-e', js], check=True)
